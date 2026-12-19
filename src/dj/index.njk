@@ -24,7 +24,7 @@ eleventyExcludeFromCollections: true
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/dj/favicon.png" type="image/png">
   <link rel="preload" as="image" href="{{ D.heroImage }}">
-  <link rel="stylesheet" href="/dj/dj.css">
+  <link rel="stylesheet" href="{{ '/dj/dj.css' | v }}">
   <script type="application/ld+json">{{ {
     "@context": "https://schema.org",
     "@type": "EntertainmentBusiness",
@@ -37,7 +37,7 @@ eleventyExcludeFromCollections: true
     "areaServed": D.serviceArea,
     "sameAs": [D.facebook] if D.facebook else []
   } | json | safe }}</script>
-  <script defer src="/dj/dj.js"></script>
+  <script defer src="{{ '/dj/dj.js' | v }}"></script>
 </head>
 <body>
   <a class="skip" href="#book">Skip to booking</a>
