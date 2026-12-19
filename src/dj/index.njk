@@ -1,0 +1,216 @@
+---
+permalink: /dj/index.html
+eleventyExcludeFromCollections: true
+---
+{%- set D = dj -%}
+{%- set tel = D.phone | replace(r/[^0-9+]/g, "") -%}
+{%- set pageUrl = "https://koebleeffect.com/dj/" -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>{{ D.seoTitle }}</title>
+  <meta name="description" content="{{ D.seoDescription }}">
+  <link rel="canonical" href="{{ pageUrl }}">
+  <meta name="theme-color" content="#0b0d16">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ D.seoTitle }}">
+  <meta property="og:description" content="{{ D.seoDescription }}">
+  <meta property="og:url" content="{{ pageUrl }}">
+  <meta property="og:image" content="{{ D.shareImage | absUrl(pageUrl) }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/dj/favicon.png" type="image/png">
+  <link rel="preload" as="image" href="{{ D.heroImage }}">
+  <link rel="stylesheet" href="/dj/dj.css">
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@type": "EntertainmentBusiness",
+    "name": D.name,
+    "description": D.seoDescription,
+    "url": pageUrl,
+    "image": D.shareImage | absUrl(pageUrl),
+    "telephone": "+1" + tel,
+    "email": D.email,
+    "areaServed": D.serviceArea,
+    "sameAs": [D.facebook] if D.facebook else []
+  } | json | safe }}</script>
+  <script defer src="/dj/dj.js"></script>
+</head>
+<body>
+  <a class="skip" href="#book">Skip to booking</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="topbar__home" href="/" aria-label="Koeble Effect home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>
+        <span>Koeble Effect</span>
+      </a>
+      <nav class="topbar__nav" aria-label="Page sections">
+        <a href="#events">Events</a>
+        {%- if D.why.length %}<a href="#why">Why me</a>{% endif %}
+        {%- if D.steps.length %}<a href="#how">How it works</a>{% endif %}
+        {%- if D.faq.length %}<a href="#faq">FAQ</a>{% endif %}
+      </nav>
+      <a class="btn btn--small btn--primary" href="#book">Check your date</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          {%- if D.credential %}
+          <p class="badge">{% set name = "radio" %}{% include "dj/icon.njk" %}{{ D.credential }}</p>
+          {%- endif %}
+          <h1>{{ D.name }}</h1>
+          <p class="hero__tagline">{{ D.tagline }}</p>
+          <p class="hero__intro">{{ D.intro }}</p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#book">{% set name = "calendar" %}{% include "dj/icon.njk" %}Check your date</a>
+            <a class="btn btn--ghost" href="tel:{{ tel }}">{% set name = "phone" %}{% include "dj/icon.njk" %}Call or text {{ D.phone }}</a>
+          </div>
+          {%- if D.serviceArea %}
+          <p class="hero__area">{% set name = "pin" %}{% include "dj/icon.njk" %}Serving {{ D.serviceArea }}</p>
+          {%- endif %}
+        </div>
+        <div class="hero__art">
+          {%- set hd = D.heroImage | dims %}
+          <img src="{{ D.heroImage }}" alt="{{ D.heroImageAlt }}"{% if hd %} width="{{ hd.width }}" height="{{ hd.height }}"{% endif %} fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    {%- if D.events.length %}
+    <section class="section" id="events">
+      <div class="wrap">
+        <h2 class="section__title">{{ D.eventsHeading }}</h2>
+        <div class="grid grid--4">
+          {%- for e in D.events %}
+          <article class="tile">
+            <span class="tile__icon">{% set name = e.icon %}{% include "dj/icon.njk" %}</span>
+            <h3>{{ e.title }}</h3>
+            <p>{{ e.text }}</p>
+          </article>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+
+    {%- if D.why.length %}
+    <section class="section section--alt" id="why">
+      <div class="wrap">
+        <h2 class="section__title">{{ D.whyHeading }}</h2>
+        <div class="grid grid--3">
+          {%- set whyIcons = ["radio", "list", "chat", "mic", "star", "music"] %}
+          {%- for w in D.why %}
+          <article class="feature">
+            <span class="feature__icon">{% set name = w.icon or whyIcons[loop.index0] %}{% include "dj/icon.njk" %}</span>
+            <div><h3>{{ w.title }}</h3><p>{{ w.text }}</p></div>
+          </article>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+
+    {%- if D.steps.length %}
+    <section class="section" id="how">
+      <div class="wrap">
+        <h2 class="section__title">{{ D.stepsHeading }}</h2>
+        <ol class="steps">
+          {%- for s in D.steps %}
+          <li class="step"><span class="step__num">{{ loop.index }}</span><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>
+          {%- endfor %}
+        </ol>
+      </div>
+    </section>
+    {%- endif %}
+
+    {%- if D.testimonials.length %}
+    <section class="section section--alt" id="reviews">
+      <div class="wrap">
+        <h2 class="section__title">{{ D.testimonialsHeading }}</h2>
+        <div class="grid grid--3">
+          {%- for t in D.testimonials %}
+          <figure class="quote">
+            <blockquote>“{{ t.quote }}”</blockquote>
+            <figcaption><strong>{{ t.name }}</strong>{% if t.event %} · {{ t.event }}{% endif %}</figcaption>
+          </figure>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+
+    {%- if D.faq.length %}
+    <section class="section" id="faq">
+      <div class="wrap wrap--narrow">
+        <h2 class="section__title">{{ D.faqHeading }}</h2>
+        {%- for q in D.faq %}
+        <details class="faq"><summary>{{ q.question }}</summary><p>{{ q.answer }}</p></details>
+        {%- endfor %}
+      </div>
+    </section>
+    {%- endif %}
+
+    <section class="section section--book" id="book">
+      <div class="wrap book">
+        <div class="book__intro">
+          <h2 class="section__title section__title--left">{{ D.bookingHeading }}</h2>
+          <p>{{ D.bookingText }}</p>
+          <ul class="contact">
+            <li><a href="tel:{{ tel }}">{% set name = "phone" %}{% include "dj/icon.njk" %}<span><small>Call</small>{{ D.phone }}</span></a></li>
+            <li><a href="sms:{{ tel }}">{% set name = "chat" %}{% include "dj/icon.njk" %}<span><small>Text</small>{{ D.phone }}</span></a></li>
+            <li><a href="mailto:{{ D.email }}">{% set name = "mail" %}{% include "dj/icon.njk" %}<span><small>Email</small>{{ D.email }}</span></a></li>
+            {%- if D.facebook %}
+            <li><a href="{{ D.facebook }}" rel="noopener">{% set name = "facebook" %}{% include "dj/icon.njk" %}<span><small>Facebook</small>Message on Facebook</span></a></li>
+            {%- endif %}
+          </ul>
+        </div>
+
+        {#- The form never sends anything to a server: it writes an email in the
+            visitor's own email app, addressed to the DJ. -#}
+        <form class="form" id="inquiry" data-email="{{ D.email }}" data-phone="{{ D.phone }}" novalidate>
+          <div class="form__row">
+            <label>Your name<input name="name" autocomplete="name" required></label>
+            <label>Phone or email<input name="contact" autocomplete="email" required></label>
+          </div>
+          <div class="form__row">
+            <label>Event date<input name="date" type="date"></label>
+            <label>Type of event
+              <select name="type">
+                <option value="">Choose one</option>
+                {%- for t in D.eventTypes %}<option>{{ t }}</option>{% endfor %}
+              </select>
+            </label>
+          </div>
+          <div class="form__row">
+            <label>Venue / town<input name="venue"></label>
+            <label>About how many guests?<input name="guests" inputmode="numeric"></label>
+          </div>
+          <label>Anything else?<textarea name="message" rows="4" placeholder="Times, music you love, special moments…"></textarea></label>
+          <button class="btn btn--primary btn--block" type="submit">{% set name = "mail" %}{% include "dj/icon.njk" %}Send inquiry</button>
+          <p class="form__note" id="inquiry-note" role="status">This opens your email app with your details filled in. Prefer to talk? Call or text {{ D.phone }}.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>© <span data-year>2025</span> {{ D.name }}</p>
+      <p><a href="/">KoebleEffect.com</a>{% if D.facebook %} · <a href="{{ D.facebook }}" rel="noopener">Facebook</a>{% endif %}</p>
+    </div>
+  </footer>
+
+  <nav class="mobilebar" aria-label="Quick contact">
+    <a href="tel:{{ tel }}">{% set name = "phone" %}{% include "dj/icon.njk" %}Call</a>
+    <a href="sms:{{ tel }}">{% set name = "chat" %}{% include "dj/icon.njk" %}Text</a>
+    <a class="mobilebar__main" href="#book">{% set name = "calendar" %}{% include "dj/icon.njk" %}Check date</a>
+  </nav>
+</body>
+</html>

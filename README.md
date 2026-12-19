@@ -152,7 +152,7 @@ src/_includes/          page templates
 src/listing.njk         home, tag and author pages
 src/assets/, src/workshop/assets/   theme CSS/JS from the Publii themes
 src/media/, src/workshop/media/     images (new uploads go to media/uploads/)
-src/dj/                 the stand-alone DJ page, copied as is
+src/dj/                 the DJ booking page (its words are in src/_data/dj.json, editable as "DJ page" in /admin/)
 src/admin/              the editor and its configuration
 .github/workflows/      build and deploy to GitHub Pages
 ```

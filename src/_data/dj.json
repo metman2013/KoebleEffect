@@ -1,0 +1,41 @@
+{
+  "seoTitle": "DJ Koeble Effect | DJ for Weddings, Parties & Events",
+  "seoDescription": "DJ Koeble Effect brings the music and the energy to weddings, birthday parties, school dances and community events. On the air since 2014. Call or text 518-791-7958.",
+  "name": "DJ Koeble Effect",
+  "tagline": "It's more than music. It's a vibe!",
+  "intro": "Music and MC for weddings, parties, school dances and community events. Tell me about your event and I'll build the soundtrack around your crowd.",
+  "serviceArea": "Whitehall, NY and surrounding areas",
+  "credential": "On the air since 2014: host of The Koeble Effect on 92.7 WGFR",
+  "heroImage": "/dj/media/dj-koeble-effect.jpg",
+  "heroImageAlt": "DJ Koeble Effect neon logo",
+  "shareImage": "/dj/media/dj-koeble-effect-card.jpg",
+  "email": "dj@koebleeffect.com",
+  "phone": "518-791-7958",
+  "facebook": "https://www.facebook.com/koebleeffect",
+  "eventsHeading": "Events I play",
+  "events": [
+    { "icon": "rings", "title": "Weddings", "text": "Ceremony, cocktail hour and a packed dance floor, plus announcements and introductions on the mic." },
+    { "icon": "cake", "title": "Birthdays & parties", "text": "Milestone birthdays, graduations, anniversaries and backyard parties." },
+    { "icon": "school", "title": "School dances & proms", "text": "Clean, current hits that keep students on the floor all night." },
+    { "icon": "people", "title": "Community & corporate", "text": "Fundraisers, festivals, company parties and holiday events." }
+  ],
+  "whyHeading": "Why book DJ Koeble Effect",
+  "why": [
+    { "title": "Radio experience", "text": "Years of hosting live radio means smooth mixes, clear announcements and reading the room." },
+    { "title": "Your music, your way", "text": "Send your must-play and do-not-play songs and I'll plan the night around them." },
+    { "title": "Easy to reach", "text": "Talk directly with your DJ by call, text or email, from first question to last song." }
+  ],
+  "stepsHeading": "How booking works",
+  "steps": [
+    { "title": "Check your date", "text": "Send the form below or call/text with your date, venue and type of event." },
+    { "title": "Plan the music", "text": "We go over your timeline, special songs and the vibe you want." },
+    { "title": "Enjoy the party", "text": "I show up, set up and keep the music going so you can enjoy your event." }
+  ],
+  "testimonialsHeading": "What people are saying",
+  "testimonials": [],
+  "faqHeading": "Questions",
+  "faq": [],
+  "bookingHeading": "Check your date",
+  "bookingText": "Tell me a little about your event and I'll get back to you with availability and pricing.",
+  "eventTypes": ["Wedding", "Birthday / party", "School dance / prom", "Community event", "Corporate event", "Other"]
+}
