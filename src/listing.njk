@@ -16,7 +16,7 @@ layout: layouts/base.njk
 <section class="hero">
   <div class="wrap hero__inner">
     {%- if S.wordmark %}
-    <h1 class="hero__title hero__title--logo"><img src="{{ S.wordmark }}" alt="{{ S.hero.heading }}" width="1200" height="204"></h1>
+    <h1 class="hero__title hero__title--logo"><img src="{{ S.heroLogo or S.wordmark }}" alt="{{ S.hero.heading }}" width="1200" height="204"></h1>
     {%- else %}
     <img class="hero__icon" src="{{ S.icon }}" alt="" width="96" height="96">
     <h1 class="hero__title">{{ S.hero.heading }}</h1>
