@@ -156,6 +156,7 @@ collections:
           - { name: logo, label: Logo, widget: image }
           - { name: favicon, label: Browser tab icon, widget: image }
           - { name: icon, label: "Round icon (header, footer and home page)", widget: image }
+          - { name: wordmark, label: "Full logo for dark backgrounds (shown instead of the icon and name; leave empty to use them)", widget: image, required: false }
           - name: hero
             label: Home page welcome
             widget: object

@@ -15,8 +15,12 @@ layout: layouts/base.njk
 {%- if isHome and S.hero %}
 <section class="hero">
   <div class="wrap hero__inner">
+    {%- if S.wordmark %}
+    <h1 class="hero__title hero__title--logo"><img src="{{ S.wordmark }}" alt="{{ S.hero.heading }}" width="1200" height="204"></h1>
+    {%- else %}
     <img class="hero__icon" src="{{ S.icon }}" alt="" width="96" height="96">
     <h1 class="hero__title">{{ S.hero.heading }}</h1>
+    {%- endif %}
     <p class="hero__tagline">{{ S.hero.tagline }}</p>
     {%- if S.hero.intro %}<p class="hero__intro">{{ S.hero.intro }}</p>{% endif %}
     {%- if S.hero.buttons and S.hero.buttons.length %}

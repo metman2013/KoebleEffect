@@ -76,6 +76,8 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; margin: 0 0 .5em; }
 .site-header__inner { display: flex; align-items: center; gap: 20px; min-height: 68px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
 .brand__icon { width: 40px; height: 40px; object-fit: contain; }
+.brand__logo { height: 46px; width: auto; }
+@media (max-width: 420px) { .brand__logo { height: 38px; } }
 .brand__name { font-weight: 800; font-size: 1.15rem; letter-spacing: -.01em; }
 .site-nav { margin-left: auto; }
 .site-nav__list { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 4px; }
@@ -253,3 +255,24 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; margin: 0 0 .5em; }
 .site-footer__bottom p { margin: 0; }
 .site-footer__bottom a { color: var(--muted); }
 @media (max-width: 760px) { .site-footer__inner { grid-template-columns: 1fr; } }
+
+.hero__title--logo { background: none; color: inherit; margin-bottom: 18px; }
+.hero__title--logo img { display: block; width: min(640px, 100%); height: auto; margin: 0 auto; filter: drop-shadow(0 0 28px var(--glow)); }
+
+/* Hand-drawn headings on the main site, matching the logo lettering (Cabin Sketch, OFL, self-hosted) */
+@font-face { font-family: "Cabin Sketch"; src: url("/assets/fonts/cabin-sketch-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+.theme-main { --sketch-blue: #3aa3f7; }
+.theme-main .card__title a { color: inherit; }
+.theme-main .card__title a:hover { color: #7cc4ff; }
+.theme-main .hero__tagline,
+.theme-main .list-head__title,
+.theme-main .post-head__title,
+.theme-main .hub-card__title,
+.theme-main .card__title,
+.theme-main .brand__name {
+  font-family: "Cabin Sketch", system-ui, sans-serif; font-weight: 700; letter-spacing: .01em; color: var(--sketch-blue);
+}
+.theme-main .hero__tagline { font-size: clamp(1.5rem, 3.4vw, 2.1rem); }
+.theme-main .card__title, .theme-main .hub-card__title { font-size: 1.35rem; line-height: 1.25; }
+.theme-main .card--big .card__title { font-size: 2.2rem; }
+.theme-main .list-head__title .count { font-family: system-ui, sans-serif; }
