@@ -9,7 +9,7 @@
 
 backend:
   name: github
-  repo: OWNER/REPO        # <-- replace with your GitHub "user/repository"
+  repo: metman2013/KoebleEffect
   branch: main
   auth_methods: [token]   # token sign-in only: no OAuth app or proxy server needed
   commit_messages:

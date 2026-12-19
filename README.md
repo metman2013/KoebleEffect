@@ -33,9 +33,9 @@ Repository **Settings → Pages → Build and deployment → Source: GitHub Acti
 The `Deploy site` workflow then runs on every push. It can also be started by
 hand from the **Actions** tab.
 
-### 2. Tell the admin which repository to use
-In `src/admin/config.yml`, replace `OWNER/REPO` with this repository's
-`owner/name`.
+### 2. The admin's repository
+`src/admin/config.yml` points the admin at `metman2013/KoebleEffect`. If the
+repository is ever renamed or moved, update the `repo:` line there.
 
 ### 3. Create your sign-in token
 GitHub → your picture → **Settings → Developer settings → Personal access
@@ -55,7 +55,7 @@ and paste it. When it expires, make a new one the same way.
    current records for the bare domain with GitHub Pages' addresses:
    - `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - `AAAA` records for `@`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
-   - `CNAME` for `www` → `<your-github-username>.github.io`
+   - `CNAME` for `www` → `metman2013.github.io`
 
    Set these records to **DNS only** (grey cloud) until GitHub has issued the
    HTTPS certificate.
@@ -64,7 +64,7 @@ and paste it. When it expires, make a new one the same way.
    account settings), so nobody else can claim the domain on GitHub.
 
 Before you switch DNS, check the new site at
-`https://<your-github-username>.github.io/<repository>/`. Pages on that
+`https://metman2013.github.io/KoebleEffect/`. Pages on that
 preview address may show without styling, because the site expects to be at
 the root of a domain. It will look right on koebleeffect.com.
 
