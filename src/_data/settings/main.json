@@ -1,0 +1,30 @@
+{
+  "title": "KoebleEffect",
+  "homeTitle": "Koeble Effect",
+  "siteName": "Koeble Effect",
+  "description": "",
+  "url": "https://koebleeffect.com",
+  "logo": "/media/website/bitmap8.png",
+  "favicon": "/media/website/favicon-16x16-2.png",
+  "postsPerPage": 10,
+  "showShareButtons": true,
+  "author": { "name": "Koeble", "slug": "koeble" },
+  "menu": [
+    { "label": "DJ Koeble Effect", "url": "/dj/" },
+    { "label": "Music", "url": "/music/", "children": [
+      { "label": "Epic Music Playlist", "url": "/epic-music-playlist.html" }
+    ] },
+    { "label": "Weather", "url": "/weather.html" },
+    { "label": "Koeble Effect Workshop", "url": "/workshop/", "newTab": true }
+  ],
+  "social": [
+    { "name": "Facebook", "icon": "facebook", "url": "https://www.facebook.com/koebleeffect" },
+    { "name": "Youtube", "icon": "youtube", "url": "https://www.youtube.com/channel/UC329c8hhFceHmGoNP6OqQAw" }
+  ],
+  "tags": [
+    { "slug": "moviestv", "name": "Movies/TV" },
+    { "slug": "music", "name": "Music" },
+    { "slug": "welcome", "name": "Welcome" }
+  ],
+  "footerText": "© Koeble Effect"
+}

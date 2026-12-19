@@ -1,0 +1,25 @@
+{
+  "title": "Koeble Effect Workshop",
+  "homeTitle": "Koeble Effect Workshop",
+  "siteName": "Koeble Effect Workshop",
+  "description": "",
+  "url": "https://koebleeffect.com",
+  "logo": "/workshop/media/website/keworkshoplogo.png",
+  "favicon": "/workshop/media/website/favicon-16x16.png",
+  "postsPerPage": 10,
+  "showShareButtons": false,
+  "author": { "name": "Koeble", "slug": "koeble" },
+  "menu": [
+    { "label": "Projects", "url": "/workshop/projects/" },
+    { "label": "Shop Remodels", "url": "/workshop/shop-remodels/" },
+    { "label": "Koeble Effect", "url": "/" },
+    { "label": "Weather", "url": "/workshop/whitehall-ny-weather.html" }
+  ],
+  "social": [],
+  "tags": [
+    { "slug": "projects", "name": "Projects" },
+    { "slug": "shop-remodels", "name": "Shop Remodels" },
+    { "slug": "woodturning", "name": "Woodturning" }
+  ],
+  "footerText": "© Koeble Effect Workshop"
+}

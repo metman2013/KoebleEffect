@@ -1,0 +1,39 @@
+---
+pagination:
+  data: collections.listingPages
+  size: 1
+  alias: listing
+  addAllPagesToCollections: false
+permalink: "{{ listing.url }}"
+eleventyExcludeFromCollections: true
+layout: layouts/base.njk
+---
+{%- set S = settings[section] -%}
+{%- if listing.kind == "home" %}
+<main class="main l-grid l-grid--2col-1-4">
+{%- else %}
+<main class="main">
+  <div class="page{% if listing.kind == 'tag' %} u-author{% endif %}">
+    <h1 class="page__title box__title">{{ listing.tag.name if listing.kind == "tag" else listing.author.name }} <sup>({{ listing.count }})</sup></h1>
+    {%- if listing.kind == "tag" and listing.tag.description %}<p>{{ listing.tag.description }}</p>{% endif %}
+  </div>
+  <div class="l-grid l-grid--2col-1-4">
+{%- endif %}
+  {%- for p in listing.posts %}
+    {%- set big = listing.kind == "home" and loop.first %}
+    {% include "partials/card.njk" %}
+  {%- endfor %}
+  {%- if listing.olderUrl or listing.newerUrl %}
+  <nav class="pagination 2col__2span">
+    {%- if listing.olderUrl %}
+    <a href="{{ listing.olderUrl }}" class="pagination__item pagination__item--prev"><svg><use xlink:href="/assets/svg/svg-map.svg#arrow-prev"/></svg> Previous</a>
+    {%- endif %}
+    {%- if listing.newerUrl %}
+    <a href="{{ listing.newerUrl }}" class="pagination__item pagination__item--next">Next <svg><use xlink:href="/assets/svg/svg-map.svg#arrow-next"/></svg></a>
+    {%- endif %}
+  </nav>
+  {%- endif %}
+{%- if listing.kind != "home" %}
+  </div>
+{%- endif %}
+</main>

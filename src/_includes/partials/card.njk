@@ -1,0 +1,21 @@
+<article class="c-card">
+  <div class="c-card__wrapper">
+    {%- if p.data.image %}
+    {%- set d = p.data.image | dims %}{% set ss = p.data.image | srcset %}
+    <a href="{{ p.url }}" class="c-card__image"><img src="{{ p.data.image }}"{% if ss %} srcset="{{ ss }}" sizes="(max-width: 1024px) 100vw, 1024px"{% endif %} loading="lazy"{% if d %} width="{{ d.width }}" height="{{ d.height }}"{% endif %} alt="{{ p.data.image_alt or '' }}"></a>
+    {%- endif %}
+    <header class="u-header">
+      {%- if big %}
+      <h1 class="c-card__title"><a href="{{ p.url }}">{{ p.data.title }}</a></h1>
+      {%- else %}
+      <h2 class="h5 c-card__title"><a href="{{ p.url }}">{{ p.data.title }}</a></h2>
+      {%- endif %}
+      <div class="u-header__meta u-small">
+        <div><a href="{{ sectionPrefix }}authors/{{ S.author.slug }}/" title="{{ S.author.name }}">{{ S.author.name }}</a> <time datetime="{{ p.date | localIso }}">{{ p.date | niceDate }}</time></div>
+        {%- if p.data.tags and p.data.tags.length %}{% set t = p.data.tags[0] | tagInfo(S) %}
+        <a href="{{ sectionPrefix }}{{ t.slug }}/" class="{% if p.data.image %}c-card__tag {% endif %}u-tag u-tag--1">{{ t.name }}</a>
+        {%- endif %}
+      </div>
+    </header>
+  </div>
+</article>

@@ -1,0 +1,48 @@
+{%- set listed = collections[section + "Listed"] -%}
+<div class="sidebar">
+  {%- set featured = listed | featuredOnly %}
+  {%- if featured.length %}
+  <section class="box featured">
+    <h3 class="box__title">Featured</h3>
+    <ul class="featured__container">
+      {%- for p in featured %}
+      <li class="featured__item">
+        {%- if p.data.image %}
+        <a href="{{ p.url }}" class="featured__image-link"><img src="{{ p.data.image | thumb }}" alt="{{ p.data.image_alt or '' }}" loading="lazy"></a>
+        {%- endif %}
+        <div><a href="{{ p.url }}" class="featured__title">{{ p.data.title }}</a> <time class="u-small" datetime="{{ p.date | localIso }}">{{ p.date | niceDate }}</time></div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+  {%- if S.social and S.social.length %}
+  <section class="box">
+    <h3 class="box__title">Follow us</h3>
+    <div class="follow">
+      {%- for s in S.social %}
+      <a href="{{ s.url }}" class="{{ s.icon }}" aria-label="{{ s.name }}" rel="noopener"><svg class="u-icon"><use xlink:href="{{ A }}svg/svg-map.svg#{{ s.icon }}"/></svg> {{ s.name }}</a>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+  <section class="box authors">
+    <h3 class="box__title">Authors</h3>
+    <ul class="authors__cotainer">
+      <li class="authors__item"><div><a href="{{ sectionPrefix }}authors/{{ S.author.slug }}/" class="authors__title">{{ S.author.name }}</a> <span class="u-small">Post: {{ listed.length }}</span></div></li>
+    </ul>
+  </section>
+  {%- if S.tags and S.tags.length %}
+  <section class="box">
+    <h3 class="box__title">Tags</h3>
+    <ul class="tags">
+      {%- for t in S.tags | sort(false, false, "name") %}
+      {%- set n = listed | withTag(t.slug) | length %}
+      {%- if n %}
+      <li><a href="{{ sectionPrefix }}{{ t.slug }}/">{{ t.name }}</a> <span class="u-small">({{ n }})</span></li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+</div>

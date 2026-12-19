@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJ Koeble Effect | It's a Vibe</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        /* --- Modern CSS Reset & Variables --- */
+        :root {
+            --bg-color: #0f111a;
+            --card-bg: #1a1d2b;
+            --text-main: #ffffff;
+            --text-secondary: #a0aec0;
+            --accent: #00e0ff; /* Cyan Neon */
+            --accent-glow: rgba(0, 224, 255, 0.4);
+            --gradient: linear-gradient(135deg, #00e0ff 0%, #0051ff 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Typography --- */
+        h1, h2, h3 {
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+		
+		/* --- Back Navigation --- */
+        .back-nav {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            z-index: 100;
+            padding: 10px;
+            border-radius: 8px;
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .back-nav:hover {
+            color: var(--accent);
+            background: rgba(255,255,255,0.05);
+            transform: translateX(-3px);
+        }
+
+        .back-nav svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            transition: transform 0.3s ease;
+        }
+
+        .back-nav:hover svg {
+            transform: translateX(-3px);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            background: radial-gradient(circle at center, #23273a 0%, var(--bg-color) 70%);
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 10px 30px var(--accent-glow);
+        }
+
+        .hero p.tagline {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        /* --- Buttons --- */
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: #000;
+            box-shadow: 0 4px 20px var(--accent-glow);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--accent-glow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--text-secondary);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* --- Info Section --- */
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            border: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+        }
+
+        .card h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+        }
+
+        .contact-item h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item .value {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* --- Mobile Tweaks --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p.tagline { font-size: 1.1rem; }
+            .btn-group { flex-direction: column; width: 100%; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <a href="https://koebleeffect.com" class="back-nav">
+        <svg viewBox="0 0 24 24">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+        </svg>
+        <span>Home</span>
+    </a>
+	
+	
+
+    <header class="hero">
+        <div class="hero-content">
+		<img src="djkoebleeffect.png" alt="DJ Koeble Effect Background" style="width: 100%; border-radius: 12px;">
+            <h1>DJ Koeble Effect</h1>
+            <p class="tagline">It's more than music. It's a vibe!</p>
+            
+            <div class="btn-group">
+                <a href="/cdn-cgi/l/email-protection#37535d775c5852555b525251515254431954585a" class="btn btn-primary">Book Now</a>
+                <a href="tel:5187917958" class="btn btn-outline">Call 518-791-7958</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="card">
+            <h2>Your Event, Your Vibe</h2>
+            <p>Looking for a DJ for your next event? Look no further!</p>
+            <br>
+            <p>DJ Koeble Effect delivers the sound that defines the moment. Whatever it may be, we don't just play tracks—we curate an atmosphere!</p>
+        </div>
+
+        <div class="contact-grid">
+            <a href="/cdn-cgi/l/email-protection#85e1efc5eeeae0e7e9e0e0e3e3e0e6f1abe6eae8" class="contact-item">
+                <h3>Email Us</h3>
+                <div class="value"><span class="__cf_email__" data-cfemail="91f5fbd1fafef4f3fdf4f4f7f7f4f2e5bff2fefc">[email&#160;protected]</span></div>
+            </a>
+            <a href="tel:5187917958" class="contact-item">
+                <h3>Call / Text</h3>
+                <div class="value">518-791-7958</div>
+            </a>
+        </div>
+		<br><br>
+		<img src="koebleeffectcard2.png" alt="DJ Koeble Effect Card" style="width: 100%; border-radius: 12px;">
+    </section>
+
+    <footer>
+        <p>&copy; 2025 DJ Koeble Effect. All Rights Reserved.</p>
+        <p><a href="https://koebleeffect.com">Back to Home</a></p>
+    </footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>

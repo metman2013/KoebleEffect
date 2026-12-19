@@ -1,0 +1,33 @@
+---
+pagination:
+  data: feedSections
+  size: 1
+  alias: feedSection
+permalink: "{{ '/workshop/' if feedSection == 'workshop' else '/' }}feed.xml"
+eleventyExcludeFromCollections: true
+---
+{%- set S = settings[feedSection] -%}
+{%- set prefix = '/workshop/' if feedSection == 'workshop' else '/' -%}
+{%- set posts = collections[feedSection + "Listed"] -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ S.title }}</title>
+  <link href="{{ (prefix + 'feed.xml') | absUrl(S.url) }}" rel="self"/>
+  <link href="{{ prefix | absUrl(S.url) }}"/>
+  <id>{{ prefix | absUrl(S.url) }}</id>
+  {%- if posts.length %}
+  <updated>{{ posts | lastModified | isoDate }}</updated>
+  {%- endif %}
+  <author><name>{{ S.author.name }}</name></author>
+  {%- for p in posts.slice(0, 20) %}
+  <entry>
+    <title>{{ p.data.title }}</title>
+    <link href="{{ p.url | absUrl(S.url) }}"/>
+    <id>{{ p.url | absUrl(S.url) }}</id>
+    <published>{{ p.date | isoDate }}</published>
+    <updated>{{ (p.data.updated or p.date) | isoDate }}</updated>
+    <summary>{{ p.content | excerpt }}</summary>
+    <content type="html">{{ p.content }}</content>
+  </entry>
+  {%- endfor %}
+</feed>

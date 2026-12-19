@@ -1,0 +1,199 @@
+# Sveltia CMS configuration: https://sveltiacms.app/docs
+#
+# SECURITY MODEL
+# - There is no server behind /admin/. The page talks straight to GitHub.
+# - Sign-in is with a GitHub fine-grained personal access token that only you
+#   hold, limited to this one repository. Nobody without write access to the
+#   repository can change anything, even if they find this page.
+# - Every save is a normal Git commit, so every change is logged and can be undone.
+
+backend:
+  name: github
+  repo: OWNER/REPO        # <-- replace with your GitHub "user/repository"
+  branch: main
+  auth_methods: [token]   # token sign-in only: no OAuth app or proxy server needed
+  commit_messages:
+    create: "Create {{collection}} “{{slug}}”"
+    update: "Update {{collection}} “{{slug}}”"
+    delete: "Delete {{collection}} “{{slug}}”"
+    uploadMedia: "Upload “{{path}}”"
+    deleteMedia: "Delete “{{path}}”"
+
+site_url: https://koebleeffect.com
+display_url: https://koebleeffect.com
+logo:
+  src: /media/website/favicon-16x16-2.png
+
+# New uploads go here (old Publii images stay where they were).
+media_folder: src/media/uploads
+public_folder: /media/uploads
+
+collections:
+  - name: posts
+    label: Koeble Effect posts
+    label_singular: Post
+    description: Posts on koebleeffect.com. Saving publishes the change in about a minute.
+    folder: src/posts
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    preview_path: "{{slug}}.html"
+    summary: "{{title}} · {{date | date('MMM D, YYYY')}}{{draft | ternary(' · DRAFT', '')}}"
+    sortable_fields: [date, title]
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+      - { label: Featured, field: featured, pattern: true }
+    fields: &postFields
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Published, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ" }
+      - name: tags
+        label: Tags
+        widget: relation
+        collection: settings
+        file: main
+        value_field: "tags.*.slug"
+        display_fields: ["tags.*.name"]
+        search_fields: ["tags.*.name"]
+        multiple: true
+        required: false
+        hint: Add new tags under Site settings.
+      - { name: image, label: Featured image, widget: image, required: false }
+      - { name: image_alt, label: Featured image description (for screen readers), widget: string, required: false }
+      - { name: image_caption, label: Featured image caption, widget: string, required: false }
+      - name: body
+        label: Post
+        widget: markdown
+        hint: Older posts contain some HTML (videos, widgets). If something looks odd, switch the editor to Markdown mode.
+      - name: video
+        label: YouTube video link
+        widget: string
+        required: false
+        hint: Paste a YouTube link to show the video under the post.
+      - name: gallery
+        label: Photo gallery
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{caption}}"
+        fields:
+          - { name: image, label: Photo, widget: image }
+          - { name: caption, label: Caption, widget: string, required: false }
+          - { name: alt, label: Description (for screen readers), widget: string, required: false }
+      - { name: description, label: Summary for search engines and social media, widget: text, required: false }
+      - { name: featured, label: Featured (show in the sidebar), widget: boolean, required: false, default: false }
+      - { name: hidden, label: Hide from home page and lists (page still reachable by link), widget: boolean, required: false, default: false }
+      - { name: draft, label: Draft (not published), widget: boolean, required: false, default: false }
+      - { name: updated, label: Last updated (optional), widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ", required: false }
+
+  - name: workshop
+    label: Workshop posts
+    label_singular: Workshop post
+    description: Posts on koebleeffect.com/workshop/.
+    folder: src/workshop/posts
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    preview_path: "workshop/{{slug}}.html"
+    media_folder: /src/workshop/media/uploads
+    public_folder: /workshop/media/uploads
+    summary: "{{title}} · {{date | date('MMM D, YYYY')}}{{draft | ternary(' · DRAFT', '')}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Published, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ" }
+      - name: tags
+        label: Tags
+        widget: relation
+        collection: settings
+        file: workshop
+        value_field: "tags.*.slug"
+        display_fields: ["tags.*.name"]
+        search_fields: ["tags.*.name"]
+        multiple: true
+        required: false
+        hint: Add new tags under Site settings.
+      - { name: image, label: Featured image, widget: image, required: false }
+      - { name: image_alt, label: Featured image description (for screen readers), widget: string, required: false }
+      - { name: image_caption, label: Featured image caption, widget: string, required: false }
+      - { name: body, label: Post, widget: markdown }
+      - { name: video, label: YouTube video link, widget: string, required: false }
+      - name: gallery
+        label: Photo gallery
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{caption}}"
+        fields:
+          - { name: image, label: Photo, widget: image }
+          - { name: thumbnail, label: Small version (optional), widget: image, required: false }
+          - { name: caption, label: Caption, widget: string, required: false }
+          - { name: alt, label: Description (for screen readers), widget: string, required: false }
+      - { name: description, label: Summary for search engines and social media, widget: text, required: false }
+      - { name: hidden, label: Hide from home page and lists, widget: boolean, required: false, default: false }
+      - { name: draft, label: Draft (not published), widget: boolean, required: false, default: false }
+      - { name: updated, label: Last updated (optional), widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ", required: false }
+
+  - name: settings
+    label: Site settings
+    editor: { preview: false }
+    files:
+      - name: main
+        label: Koeble Effect settings
+        file: src/_data/settings/main.json
+        fields: &settingsFields
+          - { name: title, label: Site title, widget: string }
+          - { name: homeTitle, label: Home page title, widget: string }
+          - { name: siteName, label: Name shown when shared, widget: string }
+          - { name: description, label: Site description, widget: text, required: false }
+          - { name: url, label: Site address, widget: string }
+          - { name: logo, label: Logo, widget: image }
+          - { name: favicon, label: Browser tab icon, widget: image }
+          - { name: postsPerPage, label: Posts per page, widget: number, value_type: int, min: 1 }
+          - { name: showShareButtons, label: Show share buttons on posts, widget: boolean, required: false }
+          - name: author
+            label: Author
+            widget: object
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: slug, label: Address name (used in /authors/…/), widget: string }
+          - name: menu
+            label: Top menu
+            widget: list
+            summary: "{{label}} → {{url}}"
+            fields:
+              - { name: label, label: Text, widget: string }
+              - { name: url, label: Link, widget: string }
+              - { name: newTab, label: Open in new tab, widget: boolean, required: false }
+              - name: children
+                label: Drop-down items
+                widget: list
+                required: false
+                summary: "{{label}} → {{url}}"
+                fields:
+                  - { name: label, label: Text, widget: string }
+                  - { name: url, label: Link, widget: string }
+                  - { name: newTab, label: Open in new tab, widget: boolean, required: false }
+          - name: social
+            label: Social links
+            widget: list
+            required: false
+            summary: "{{name}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: icon, label: Icon, widget: select, options: [facebook, youtube, twitter, instagram, linkedin, pinterest] }
+              - { name: url, label: Link, widget: string }
+          - name: tags
+            label: Tags
+            widget: list
+            summary: "{{name}} (/{{slug}}/)"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: slug, label: "Address name (lowercase, no spaces)", widget: string, pattern: ['^[a-z0-9-]+$', 'Use lowercase letters, numbers and dashes'] }
+              - { name: description, label: Description, widget: text, required: false }
+          - { name: footerText, label: Footer text, widget: string, required: false }
+      - name: workshop
+        label: Workshop settings
+        file: src/_data/settings/workshop.json
+        fields: *settingsFields

@@ -1,0 +1,11 @@
+---
+pagination:
+  data: feedSections
+  size: 1
+  alias: feedSection
+permalink: "{{ '/workshop/' if feedSection == 'workshop' else '/' }}feed.json"
+eleventyExcludeFromCollections: true
+---
+{%- set S = settings[feedSection] -%}
+{%- set prefix = '/workshop/' if feedSection == 'workshop' else '/' -%}
+{{ collections[feedSection + "Listed"] | jsonFeed(S, prefix) | safe }}
