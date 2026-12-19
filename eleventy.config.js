@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import crypto from "node:crypto";
 import path from "node:path";
 import { imageSize } from "image-size";
 import markdownIt from "markdown-it";
@@ -98,6 +99,11 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("tagInfo", (slug, settings) =>
     (settings.tags || []).find((t) => t.slug === slug) || { slug, name: slug });
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
+  // Cache-busting: "/assets/css/site.css" | v  ->  "/assets/css/site.css?v=<hash of the file>"
+  eleventyConfig.addFilter("v", (url) => {
+    const hash = crypto.createHash("sha256").update(fs.readFileSync(path.join("src", url))).digest("hex").slice(0, 10);
+    return `${url}?v=${hash}`;
+  });
 
   eleventyConfig.addFilter("lastModified", (posts) =>
     (posts || []).reduce((m, p) => { const d = toDate(p.data.updated || p.date); return d > m ? d : m; }, new Date(0)));
