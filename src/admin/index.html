@@ -14,9 +14,9 @@ eleventyExcludeFromCollections: true
     passwords. Every change is a commit made through GitHub's API with the
     editor's own GitHub token, so only people who can already write to the
     repository can change the site. This policy also limits where the page may
-    send data: the token can only go to GitHub.
+    send data: only to GitHub and to the site's own sign-in service.
   -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' data: blob: https://api.github.com https://www.githubstatus.com https://unpkg.com; frame-src 'self' blob: https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' data: blob: https://api.github.com https://auth.koebleeffect.com https://www.githubstatus.com https://unpkg.com; frame-src 'self' blob: https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>KoebleEffect admin</title>
   <script src="/admin/cms/sveltia-cms.js"></script>
 </head>

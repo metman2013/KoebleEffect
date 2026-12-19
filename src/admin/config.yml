@@ -2,16 +2,21 @@
 #
 # SECURITY MODEL
 # - There is no server behind /admin/. The page talks straight to GitHub.
-# - Sign-in is with a GitHub fine-grained personal access token that only you
-#   hold, limited to this one repository. Nobody without write access to the
-#   repository can change anything, even if they find this page.
+# - Sign-in is with GitHub (through a GitHub App installed on this repository
+#   only) or with a fine-grained personal access token limited to this
+#   repository. Nobody without write access to the repository can change
+#   anything, even if they find this page.
 # - Every save is a normal Git commit, so every change is logged and can be undone.
 
 backend:
   name: github
   repo: metman2013/KoebleEffect
   branch: main
-  auth_methods: [token]   # token sign-in only: no OAuth app or proxy server needed
+  # "Sign In with GitHub" goes through a small sign-in service (Sveltia CMS
+  # Authenticator) on Cloudflare Workers, registered as a GitHub App that is
+  # installed on this repository only. Token sign-in stays available as a backup.
+  base_url: https://auth.koebleeffect.com
+  auth_methods: [oauth, token]
   commit_messages:
     create: "Create {{collection}} “{{slug}}”"
     update: "Update {{collection}} “{{slug}}”"

@@ -19,8 +19,8 @@ nothing to hack on the website itself.
 
 | Concern | How it is handled |
 | --- | --- |
-| Who can edit? | Only someone holding a GitHub token with write access to *this* repository. Finding `/admin/` gives a stranger nothing. |
-| Where is the login stored? | Your token stays in your browser. It is never sent to the website, only to `api.github.com`. A Content-Security-Policy on the admin page blocks it from being sent anywhere else. |
+| Who can edit? | Only someone who can write to *this* repository, signing in with GitHub (through a GitHub App installed on this repository only) or with a token limited to it. Finding `/admin/` gives a stranger nothing. |
+| Where is the login stored? | Your sign-in stays in your browser. It is only ever sent to `api.github.com` and to the site's own sign-in service at `auth.koebleeffect.com`. A Content-Security-Policy on the admin page blocks it from going anywhere else. |
 | What if a token leaks? | It only works on this one repository and expires on the date you choose. You can revoke it in one click in GitHub settings. |
 | What does a save do? | It makes a normal Git commit, so every change is recorded, with who made it and when, and can be undone. |
 | The CMS code itself | It is installed from npm, pinned in `package-lock.json` and served from this site, not from a CDN. Dependabot proposes updates monthly. |
@@ -72,6 +72,46 @@ the root of a domain. It will look right on koebleeffect.com.
 - Turn on **two-factor authentication** on your GitHub account.
 - Keep the repository's collaborators limited to people who should be able to
   publish.
+
+## "Sign In with GitHub" (sign-in service)
+
+The **Sign In with GitHub** button goes through
+[Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth), a
+small free Cloudflare Worker at `https://auth.koebleeffect.com`. It is
+registered as a **GitHub App** installed on this repository only, so signing in
+gives access to this repository and nothing else in your account. Sign-ins last
+8 hours and renew automatically. You sign in again only after 6 months of not
+using the admin. Revoke it any time under GitHub **Settings → Applications →
+Authorized GitHub Apps**.
+
+One-time setup:
+
+1. **Deploy the Worker.** Use the *Deploy to Cloudflare* button in the
+   sveltia-cms-auth README. Keep the name `sveltia-cms-auth`.
+2. **Give it its address.** In Cloudflare: **Workers & Pages →
+   sveltia-cms-auth → Settings → Domains & Routes → Add → Custom domain** →
+   `auth.koebleeffect.com`.
+3. **Register a GitHub App** with the *Register new GitHub App* link in that
+   README:
+   - **Name:** e.g. `KoebleEffect CMS sign-in`
+   - **Callback URL:** `https://auth.koebleeffect.com/callback`
+   - **Expire user authorization tokens:** checked
+   - **Webhook → Active:** unchecked
+   - **Repository permissions:** Contents *Read and write*, Metadata
+     *Read-only*, **Pull requests: No access** (this site doesn't need it)
+   - **Where can this app be installed:** *Only on this account*
+
+   Create it, copy the **Client ID**, then **Generate a new client secret**
+   and copy that too.
+4. **Install the app:** sidebar **Install App** → **Install** → *Only select
+   repositories* → **KoebleEffect**.
+5. **Add the Worker's settings** in Cloudflare under **sveltia-cms-auth →
+   Settings → Variables and Secrets**, then deploy:
+   - `GITHUB_CLIENT_ID` = the Client ID
+   - `GITHUB_CLIENT_SECRET` = the client secret (type **Secret**)
+   - `ALLOWED_DOMAINS` = `koebleeffect.com`
+
+The access-token sign-in below still works as a backup.
 
 ## Writing posts
 
