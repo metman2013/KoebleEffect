@@ -69,7 +69,7 @@ export default function (eleventyConfig) {
   eleventyConfig.setLibrary("md", markdownIt({ html: true, linkify: true, typographer: false }));
 
   // Static files
-  for (const p of ["assets", "media", "workshop/assets", "workshop/media", "dj/media", "dj/*.png", "dj/dj.css", "dj/dj.js", "CNAME", "robots.txt"]) {
+  for (const p of ["assets", "media", "workshop/media", "dj/media", "dj/*.png", "dj/dj.css", "dj/dj.js", "CNAME", "robots.txt"]) {
     eleventyConfig.addPassthroughCopy(`${SRC}/${p}`);
   }
   eleventyConfig.addPassthroughCopy({ [`${SRC}/admin/config.yml`]: "admin/config.yml" });

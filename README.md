@@ -5,8 +5,8 @@ site is now a set of plain files in this repository:
 
 - **Posts** are Markdown files in `src/posts/` (main site) and `src/workshop/posts/` (Workshop).
 - **Settings** (menu, tags, logo, social links) are in `src/_data/settings/`.
-- **Eleventy** turns them into the website, using the old Publii theme, so the
-  site looks the same and every old address still works.
+- **Eleventy** turns them into the website with its own dark theme
+  (`src/assets/css/site.css`). Every old address from the Publii site still works.
 - **GitHub Actions** builds the site and publishes it to **GitHub Pages**
   whenever something changes on the `main` branch.
 - **`/admin/`** is a point-and-click editor (Sveltia CMS) for writing posts and
@@ -124,11 +124,12 @@ The access-token sign-in below still works as a backup.
    repository's **Actions** tab.
 
 Other options on each post:
-- **Featured** lists the post in the sidebar.
+- **Featured** was used by the old sidebar. The current design ignores it.
 - **Hidden** keeps the post off the home page and tag lists while still
   reachable by link. The Weather page uses this.
 
-Menus, tags, the logo and social links are under **Site settings**.
+Menus, tags, icons, social links and the home page welcome (heading, intro,
+buttons and link cards) are under **Site settings**.
 
 ## Working on the site locally (optional)
 
@@ -150,7 +151,7 @@ src/workshop/posts/     Workshop posts
 src/_data/settings/     site settings edited from /admin/
 src/_includes/          page templates
 src/listing.njk         home, tag and author pages
-src/assets/, src/workshop/assets/   theme CSS/JS from the Publii themes
+src/assets/             site.css and site.js (both sections; the Workshop uses the amber .theme-workshop colors)
 src/media/, src/workshop/media/     images (new uploads go to media/uploads/)
 src/dj/                 the DJ booking page (its words are in src/_data/dj.json, editable as "DJ page" in /admin/)
 src/admin/              the editor and its configuration

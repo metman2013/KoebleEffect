@@ -9,31 +9,86 @@ eleventyExcludeFromCollections: true
 layout: layouts/base.njk
 ---
 {%- set S = settings[section] -%}
-{%- if listing.kind == "home" %}
-<main class="main l-grid l-grid--2col-1-4">
-{%- else %}
-<main class="main">
-  <div class="page{% if listing.kind == 'tag' %} u-author{% endif %}">
-    <h1 class="page__title box__title">{{ listing.tag.name if listing.kind == "tag" else listing.author.name }} <sup>({{ listing.count }})</sup></h1>
-    {%- if listing.kind == "tag" and listing.tag.description %}<p>{{ listing.tag.description }}</p>{% endif %}
-  </div>
-  <div class="l-grid l-grid--2col-1-4">
-{%- endif %}
-  {%- for p in listing.posts %}
-    {%- set big = listing.kind == "home" and loop.first %}
-    {% include "partials/card.njk" %}
-  {%- endfor %}
-  {%- if listing.olderUrl or listing.newerUrl %}
-  <nav class="pagination 2col__2span">
-    {%- if listing.olderUrl %}
-    <a href="{{ listing.olderUrl }}" class="pagination__item pagination__item--prev"><svg><use xlink:href="/assets/svg/svg-map.svg#arrow-prev"/></svg> Previous</a>
+{%- set isHome = listing.kind == "home" and listing.pageNumber == 1 -%}
+{%- set listed = collections[section + "Listed"] -%}
+
+{%- if isHome and S.hero %}
+<section class="hero">
+  <div class="wrap hero__inner">
+    <img class="hero__icon" src="{{ S.icon }}" alt="" width="96" height="96">
+    <h1 class="hero__title">{{ S.hero.heading }}</h1>
+    <p class="hero__tagline">{{ S.hero.tagline }}</p>
+    {%- if S.hero.intro %}<p class="hero__intro">{{ S.hero.intro }}</p>{% endif %}
+    {%- if S.hero.buttons and S.hero.buttons.length %}
+    <div class="hero__cta">
+      {%- for b in S.hero.buttons %}
+      <a class="btn btn--{{ b.style or 'primary' }}" href="{{ b.url }}">{{ b.label }}{% if loop.first %}{% set name = "arrow-right" %}{% include "partials/icon.njk" %}{% endif %}</a>
+      {%- endfor %}
+    </div>
     {%- endif %}
-    {%- if listing.newerUrl %}
-    <a href="{{ listing.newerUrl }}" class="pagination__item pagination__item--next">Next <svg><use xlink:href="/assets/svg/svg-map.svg#arrow-next"/></svg></a>
-    {%- endif %}
-  </nav>
-  {%- endif %}
-{%- if listing.kind != "home" %}
   </div>
+</section>
+
+{%- if S.hubCards and S.hubCards.length %}
+<section class="section section--tight">
+  <div class="wrap hub">
+    {%- for c in S.hubCards %}
+    <a class="hub-card" href="{{ c.url }}">
+      <span class="hub-card__media">
+        {%- if c.image %}<img src="{{ c.image }}" alt="" loading="lazy">{% else %}{% set name = c.icon or "music" %}{% include "partials/icon.njk" %}{% endif %}
+      </span>
+      <span class="hub-card__body">
+        <span class="hub-card__title">{{ c.title }}</span>
+        <span class="hub-card__text">{{ c.text }}</span>
+        <span class="hub-card__link">{{ c.linkText or "Learn more" }}{% set name = "arrow-right" %}{% include "partials/icon.njk" %}</span>
+      </span>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
 {%- endif %}
-</main>
+{%- endif %}
+
+<section class="section">
+  <div class="wrap">
+    <header class="list-head">
+      {%- if listing.kind == "tag" %}
+      <p class="eyebrow">{% set name = "tag" %}{% include "partials/icon.njk" %}Tag</p>
+      <h1 class="list-head__title">{{ listing.tag.name }} <span class="count">{{ listing.count }}</span></h1>
+      {%- if listing.tag.description %}<p class="list-head__desc">{{ listing.tag.description }}</p>{% endif %}
+      {%- elif listing.kind == "author" %}
+      <p class="eyebrow">Author</p>
+      <h1 class="list-head__title">{{ listing.author.name }} <span class="count">{{ listing.count }}</span></h1>
+      {%- elif isHome %}
+      <h2 class="list-head__title">{{ S.latestHeading or "Latest posts" }}</h2>
+      {%- else %}
+      <h1 class="list-head__title">{{ "All projects" if section == "workshop" else "All posts" }}</h1>
+      <p class="list-head__desc">Page {{ listing.pageNumber }}</p>
+      {%- endif %}
+      {%- if S.tags and S.tags.length %}
+      <nav class="chips" aria-label="Browse by tag">
+        <a class="chip{% if listing.kind == 'home' %} is-active{% endif %}" href="{{ sectionPrefix }}">All</a>
+        {%- for tg in S.tags | sort(false, false, "name") %}
+        {%- if listed | withTag(tg.slug) | length %}
+        <a class="chip{% if listing.kind == 'tag' and listing.tag.slug == tg.slug %} is-active{% endif %}" href="{{ sectionPrefix }}{{ tg.slug }}/">{{ tg.name }}</a>
+        {%- endif %}
+        {%- endfor %}
+      </nav>
+      {%- endif %}
+    </header>
+
+    <div class="grid">
+      {%- for p in listing.posts %}
+      {%- set big = isHome and loop.first %}
+      {% include "partials/card.njk" %}
+      {%- endfor %}
+    </div>
+
+    {%- if listing.olderUrl or listing.newerUrl %}
+    <nav class="pager" aria-label="More posts">
+      {%- if listing.newerUrl %}<a class="btn btn--ghost" href="{{ listing.newerUrl }}">{% set name = "arrow-left" %}{% include "partials/icon.njk" %}Newer</a>{% else %}<span></span>{% endif %}
+      {%- if listing.olderUrl %}<a class="btn btn--ghost" href="{{ listing.olderUrl }}">Older posts{% set name = "arrow-right" %}{% include "partials/icon.njk" %}</a>{% endif %}
+    </nav>
+    {%- endif %}
+  </div>
+</section>

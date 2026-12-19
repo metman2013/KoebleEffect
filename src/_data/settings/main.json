@@ -5,26 +5,108 @@
   "description": "",
   "url": "https://koebleeffect.com",
   "logo": "/media/website/bitmap8.png",
-  "favicon": "/media/website/favicon-16x16-2.png",
+  "favicon": "/media/website/favicon-32.png",
   "postsPerPage": 10,
   "showShareButtons": true,
-  "author": { "name": "Koeble", "slug": "koeble" },
+  "author": {
+    "name": "Koeble",
+    "slug": "koeble"
+  },
   "menu": [
-    { "label": "DJ Koeble Effect", "url": "/dj/" },
-    { "label": "Music", "url": "/music/", "children": [
-      { "label": "Epic Music Playlist", "url": "/epic-music-playlist.html" }
-    ] },
-    { "label": "Weather", "url": "/weather.html" },
-    { "label": "Koeble Effect Workshop", "url": "/workshop/", "newTab": true }
+    {
+      "label": "DJ Services",
+      "url": "/dj/"
+    },
+    {
+      "label": "Music",
+      "url": "/music/",
+      "children": [
+        {
+          "label": "Epic Music Playlist",
+          "url": "/epic-music-playlist.html"
+        }
+      ]
+    },
+    {
+      "label": "Movies/TV",
+      "url": "/moviestv/"
+    },
+    {
+      "label": "Weather",
+      "url": "/weather.html"
+    },
+    {
+      "label": "Workshop",
+      "url": "/workshop/"
+    }
   ],
   "social": [
-    { "name": "Facebook", "icon": "facebook", "url": "https://www.facebook.com/koebleeffect" },
-    { "name": "Youtube", "icon": "youtube", "url": "https://www.youtube.com/channel/UC329c8hhFceHmGoNP6OqQAw" }
+    {
+      "name": "Facebook",
+      "icon": "facebook",
+      "url": "https://www.facebook.com/koebleeffect"
+    },
+    {
+      "name": "Youtube",
+      "icon": "youtube",
+      "url": "https://www.youtube.com/channel/UC329c8hhFceHmGoNP6OqQAw"
+    }
   ],
   "tags": [
-    { "slug": "moviestv", "name": "Movies/TV" },
-    { "slug": "music", "name": "Music" },
-    { "slug": "welcome", "name": "Welcome" }
+    {
+      "slug": "moviestv",
+      "name": "Movies/TV"
+    },
+    {
+      "slug": "music",
+      "name": "Music"
+    },
+    {
+      "slug": "welcome",
+      "name": "Welcome"
+    }
   ],
-  "footerText": "© Koeble Effect"
+  "footerText": "© Koeble Effect",
+  "icon": "/media/website/icon-headphones.png",
+  "hero": {
+    "heading": "Koeble Effect",
+    "tagline": "It's more than music. It's a vibe!",
+    "intro": "Music, radio and projects from Adam Koeble: DJ services for your next event, the Koeble Effect Workshop, and posts on the music, movies and shows worth your time.",
+    "buttons": [
+      {
+        "label": "Book the DJ",
+        "url": "/dj/",
+        "style": "primary"
+      },
+      {
+        "label": "Visit the Workshop",
+        "url": "/workshop/",
+        "style": "ghost"
+      }
+    ]
+  },
+  "hubCards": [
+    {
+      "title": "DJ Koeble Effect",
+      "text": "Weddings, parties, school dances and community events across Warren, Washington & Saratoga counties.",
+      "url": "/dj/",
+      "image": "/dj/media/dj-koeble-effect.jpg",
+      "linkText": "Check your date"
+    },
+    {
+      "title": "Koeble Effect Workshop",
+      "text": "Woodturning, shop builds and handmade gifts from the lathe.",
+      "url": "/workshop/",
+      "image": "/workshop/media/posts/2/102961191_2629118567355334_921299076949645577_n.jpg",
+      "linkText": "See the projects"
+    },
+    {
+      "title": "Whitehall weather",
+      "text": "Live conditions and the forecast from the Koeble Effect weather station.",
+      "url": "/weather.html",
+      "icon": "cloud",
+      "linkText": "Check the weather"
+    }
+  ],
+  "latestHeading": "Latest posts"
 }

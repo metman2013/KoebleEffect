@@ -8,18 +8,66 @@
   "favicon": "/workshop/media/website/favicon-16x16.png",
   "postsPerPage": 10,
   "showShareButtons": false,
-  "author": { "name": "Koeble", "slug": "koeble" },
+  "author": {
+    "name": "Koeble",
+    "slug": "koeble"
+  },
   "menu": [
-    { "label": "Projects", "url": "/workshop/projects/" },
-    { "label": "Shop Remodels", "url": "/workshop/shop-remodels/" },
-    { "label": "Koeble Effect", "url": "/" },
-    { "label": "Weather", "url": "/workshop/whitehall-ny-weather.html" }
+    {
+      "label": "Projects",
+      "url": "/workshop/projects/"
+    },
+    {
+      "label": "Woodturning",
+      "url": "/workshop/woodturning/"
+    },
+    {
+      "label": "Shop Remodels",
+      "url": "/workshop/shop-remodels/"
+    },
+    {
+      "label": "Weather",
+      "url": "/workshop/whitehall-ny-weather.html"
+    },
+    {
+      "label": "Koeble Effect",
+      "url": "/"
+    }
   ],
   "social": [],
   "tags": [
-    { "slug": "projects", "name": "Projects" },
-    { "slug": "shop-remodels", "name": "Shop Remodels" },
-    { "slug": "woodturning", "name": "Woodturning" }
+    {
+      "slug": "projects",
+      "name": "Projects"
+    },
+    {
+      "slug": "shop-remodels",
+      "name": "Shop Remodels"
+    },
+    {
+      "slug": "woodturning",
+      "name": "Woodturning"
+    }
   ],
-  "footerText": "© Koeble Effect Workshop"
+  "footerText": "© Koeble Effect Workshop",
+  "icon": "/workshop/media/website/icon-plane-light.png",
+  "hero": {
+    "heading": "Koeble Effect Workshop",
+    "tagline": "Made on the lathe, one project at a time.",
+    "intro": "Woodturning, shop remodels and handmade gifts, with photos of every build.",
+    "buttons": [
+      {
+        "label": "See the projects",
+        "url": "/workshop/projects/",
+        "style": "primary"
+      },
+      {
+        "label": "Back to Koeble Effect",
+        "url": "/",
+        "style": "ghost"
+      }
+    ]
+  },
+  "hubCards": [],
+  "latestHeading": "Latest projects"
 }

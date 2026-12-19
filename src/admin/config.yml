@@ -155,6 +155,36 @@ collections:
           - { name: url, label: Site address, widget: string }
           - { name: logo, label: Logo, widget: image }
           - { name: favicon, label: Browser tab icon, widget: image }
+          - { name: icon, label: "Round icon (header, footer and home page)", widget: image }
+          - name: hero
+            label: Home page welcome
+            widget: object
+            fields:
+              - { name: heading, label: Big heading, widget: string }
+              - { name: tagline, label: Tagline, widget: string }
+              - { name: intro, label: Short intro, widget: text, required: false }
+              - name: buttons
+                label: Buttons
+                widget: list
+                required: false
+                summary: "{{label}} → {{url}}"
+                fields:
+                  - { name: label, label: Text, widget: string }
+                  - { name: url, label: Link, widget: string }
+                  - { name: style, label: Style, widget: select, default: primary, options: [{ label: "Bright (main button)", value: primary }, { label: Outline, value: ghost }] }
+          - name: hubCards
+            label: Home page link cards
+            widget: list
+            required: false
+            summary: "{{title}} → {{url}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Short description, widget: text }
+              - { name: url, label: Link, widget: string }
+              - { name: image, label: "Picture (leave empty to show the icon)", widget: image, required: false }
+              - { name: icon, label: "Icon (used when there is no picture)", widget: select, required: false, options: [headphones, cloud, wrench, film, calendar, link] }
+              - { name: linkText, label: Link text, widget: string, required: false }
+          - { name: latestHeading, label: Heading above the post list, widget: string, required: false }
           - { name: postsPerPage, label: Posts per page, widget: number, value_type: int, min: 1 }
           - { name: showShareButtons, label: Show share buttons on posts, widget: boolean, required: false }
           - name: author

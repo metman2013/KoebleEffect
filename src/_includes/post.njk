@@ -5,85 +5,80 @@ layout: layouts/base.njk
 {%- set all = collections[section + "Listed"] -%}
 {%- set older = all | getNextCollectionItem(page) -%}
 {%- set newer = all | getPreviousCollectionItem(page) -%}
-{%- set shown = updated or page.date -%}
-<main class="main">
-  <article class="post">
-    {%- if image %}
-    {%- set d = image | dims %}{% set ss = image | srcset %}
-    <figure class="post__featured-image">
-      <img src="{{ image }}"{% if ss %} srcset="{{ ss }}" sizes="(max-width: 1600px) 100vw, 1600px"{% endif %} loading="eager"{% if d %} width="{{ d.width }}" height="{{ d.height }}"{% endif %} alt="{{ image_alt or '' }}">
-      {%- if image_caption %}<figcaption>{{ image_caption }}</figcaption>{% endif %}
-    </figure>
-    {%- endif %}
-    <header class="u-header post__header">
-      <h1>{{ title }}</h1>
-      <div class="u-header__meta u-small">
-        <div>
-          <a href="{{ sectionPrefix }}authors/{{ S.author.slug }}/" title="{{ S.author.name }}">{{ S.author.name }}</a>
-          <time datetime="{{ page.date | localIso }}">{{ page.date | niceDate }}</time>
-          {%- for slug in tags or [] %}{% set t = slug | tagInfo(S) %}
-          <a href="{{ sectionPrefix }}{{ t.slug }}/" class="u-tag u-tag--1">{{ t.name }}</a>
-          {%- endfor %}
-        </div>
-      </div>
-    </header>
-    <div class="post__entry u-inner">
-      {{ content | safe }}
-      {%- set vid = video | youtubeId %}
-      {%- if vid %}
-      <div class="post__iframe"><iframe loading="lazy" width="560" height="315" src="https://www.youtube-nocookie.com/embed/{{ vid }}" title="YouTube video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      {%- endif %}
-      {%- if gallery and gallery.length %}
-      <div class="gallery-wrapper"><div class="gallery" data-columns="3" data-is-empty="false">
-        {%- for g in gallery %}{% set gd = g.image | dims %}{% set th = g.thumbnail or g.image %}
-        <figure class="gallery__item"><a href="{{ g.image }}" data-size="{{ gd.width if gd else 1200 }}x{{ gd.height if gd else 900 }}"><img src="{{ th }}" alt="{{ g.alt or '' }}" loading="lazy"{% if gd %} width="{{ gd.width }}" height="{{ gd.height }}"{% endif %}></a>{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>
-        {%- endfor %}
-      </div></div>
-      {%- endif %}
+<article class="post">
+  <header class="post-head wrap wrap--read">
+    <a class="back" href="{{ sectionPrefix }}">{% set name = "arrow-left" %}{% include "partials/icon.njk" %}{{ S.title | replace("KoebleEffect", "Koeble Effect") }}</a>
+    {%- if tags and tags.length %}
+    <div class="chips">
+      {%- for slug in tags %}{% set t = slug | tagInfo(S) %}<a class="chip" href="{{ sectionPrefix }}{{ t.slug }}/">{{ t.name }}</a>{% endfor %}
     </div>
-    <aside class="post__aside">
-      <div class="post__last-updated u-small">This article was updated on {{ shown | niceDate }}</div>
-      {%- if S.showShareButtons %}
-      {%- set full = page.url | absUrl(S.url) %}
-      <div class="post__share">
-        <a href="https://www.facebook.com/sharer/sharer.php?u={{ full | urlencode }}" class="js-share facebook" title="Share with Facebook" rel="nofollow noopener noreferrer" aria-label="Share with Facebook"><svg class="u-icon"><use xlink:href="/assets/svg/svg-map.svg#facebook"/></svg></a>
-        <a href="https://pinterest.com/pin/create/button/?url={{ full | urlencode }}{% if image %}&amp;media={{ image | absUrl(S.url) | urlencode }}{% endif %}&amp;description={{ title | urlencode }}" class="js-share pinterest" title="Share with Pinterest" rel="nofollow noopener noreferrer" aria-label="Share with Pinterest"><svg class="u-icon"><use xlink:href="/assets/svg/svg-map.svg#pinterest"/></svg></a>
+    {%- endif %}
+    <h1 class="post-head__title">{{ title }}</h1>
+    <p class="post-head__meta">
+      <a href="{{ sectionPrefix }}authors/{{ S.author.slug }}/">{{ S.author.name }}</a>
+      <span aria-hidden="true">·</span>
+      <time datetime="{{ page.date | localIso }}">{{ page.date | niceDate }}</time>
+      {%- if updated and (updated | niceDate) != (page.date | niceDate) %}
+      <span aria-hidden="true">·</span> <span>Updated {{ updated | niceDate }}</span>
+      {%- endif %}
+    </p>
+  </header>
+
+  {%- if image %}
+  {%- set d = image | dims %}{% set ss = image | srcset %}
+  <figure class="post-hero wrap wrap--wide">
+    <img src="{{ image }}"{% if ss %} srcset="{{ ss }}" sizes="(max-width: 1000px) 100vw, 1000px"{% endif %}{% if d %} width="{{ d.width }}" height="{{ d.height }}"{% endif %} alt="{{ image_alt or '' }}" fetchpriority="high">
+    {%- if image_caption %}<figcaption>{{ image_caption }}</figcaption>{% endif %}
+  </figure>
+  {%- endif %}
+
+  <div class="prose wrap wrap--read">
+    {{ content | safe }}
+    {%- set vid = video | youtubeId %}
+    {%- if vid %}
+    <div class="post__iframe"><iframe loading="lazy" width="560" height="315" src="https://www.youtube-nocookie.com/embed/{{ vid }}" title="YouTube video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    {%- endif %}
+    {%- if gallery and gallery.length %}
+    <div class="gallery-wrapper"><div class="gallery" data-columns="3" data-is-empty="false">
+      {%- for g in gallery %}{% set gd = g.image | dims %}{% set th = g.thumbnail or g.image %}
+      <figure class="gallery__item"><a href="{{ g.image }}" data-size="{{ gd.width if gd else 1200 }}x{{ gd.height if gd else 900 }}"><img src="{{ th }}" alt="{{ g.alt or '' }}" loading="lazy"{% if gd %} width="{{ gd.width }}" height="{{ gd.height }}"{% endif %}></a>{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>
+      {%- endfor %}
+    </div></div>
+    {%- endif %}
+  </div>
+
+  <footer class="post-foot wrap wrap--read">
+    {%- if S.showShareButtons %}
+    {%- set full = page.url | absUrl(S.url) %}
+    <div class="share">
+      <span>Share</span>
+      <a href="https://www.facebook.com/sharer/sharer.php?u={{ full | urlencode }}" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">{% set name = "facebook" %}{% include "partials/icon.njk" %}</a>
+      <a href="https://pinterest.com/pin/create/button/?url={{ full | urlencode }}{% if image %}&amp;media={{ image | absUrl(S.url) | urlencode }}{% endif %}&amp;description={{ title | urlencode }}" target="_blank" rel="noopener noreferrer" aria-label="Share on Pinterest">{% set name = "pinterest" %}{% include "partials/icon.njk" %}</a>
+      <button class="share__copy" type="button" data-copy="{{ full }}" aria-label="Copy link">{% set name = "link" %}{% include "partials/icon.njk" %}<span>Copy link</span></button>
+    </div>
+    {%- endif %}
+
+    {%- if older or newer %}
+    <nav class="post-nav" aria-label="More posts">
+      {%- if older %}
+      <a class="post-nav__link" href="{{ older.url }}" rel="prev"><small>{% set name = "arrow-left" %}{% include "partials/icon.njk" %}Previous</small><span>{{ older.data.title }}</span></a>
+      {%- else %}<span></span>{% endif %}
+      {%- if newer %}
+      <a class="post-nav__link post-nav__link--next" href="{{ newer.url }}" rel="next"><small>Next{% set name = "arrow-right" %}{% include "partials/icon.njk" %}</small><span>{{ newer.data.title }}</span></a>
+      {%- endif %}
+    </nav>
+    {%- endif %}
+  </footer>
+
+  {%- set related = all | relatedTo(page.url, tags) %}
+  {%- if related.length %}
+  <section class="section section--alt">
+    <div class="wrap">
+      <h2 class="list-head__title">{{ "More projects" if section == "workshop" else "More to read" }}</h2>
+      <div class="grid grid--3">
+        {%- for p in related %}{% set big = false %}{% include "partials/card.njk" %}{% endfor %}
       </div>
-      {%- endif %}
-    </aside>
-    <footer class="post__footer">
-      <div class="post__bio box"><div><h4 class="h6"><a href="{{ sectionPrefix }}authors/{{ S.author.slug }}/" title="{{ S.author.name }}">{{ S.author.name }}</a></h4></div></div>
-      {%- if older or newer %}
-      <nav class="post__nav box">
-        <div class="post__nav__prev">
-          {%- if older %}
-          <a href="{{ older.url }}" class="post__nav__link" rel="prev">{% if older.data.image %}<img src="{{ older.data.image | thumb }}" loading="lazy" alt="">{% endif %}<div class="u-small">Previous Post<h5>{{ older.data.title }}</h5></div></a>
-          {%- endif %}
-        </div>
-        <div class="post__nav__next">
-          {%- if newer %}
-          <a href="{{ newer.url }}" class="post__nav__link" rel="next"><div class="u-small">Next Post<h5>{{ newer.data.title }}</h5></div>{% if newer.data.image %}<img src="{{ newer.data.image | thumb }}" loading="lazy" alt="">{% endif %}</a>
-          {%- endif %}
-        </div>
-      </nav>
-      {%- endif %}
-      {%- set related = all | relatedTo(page.url, tags) %}
-      {%- if related.length %}
-      <div class="post__related box">
-        <h3 class="box__title">Related posts</h3>
-        <div class="post__related-wrap">
-          {%- for r in related %}
-          <figure class="post__related-item">
-            {%- if r.data.image %}<a href="{{ r.url }}" class="c-card__image"><img src="{{ r.data.image | thumb }}" loading="lazy" alt=""></a>{% endif %}
-            <figcaption>
-              <h4 class="post__related-title"><a href="{{ r.url }}" class="inverse">{{ r.data.title }}</a></h4>
-              <time datetime="{{ r.date | localIso }}" class="u-small">{{ r.date | niceDate }}</time>
-            </figcaption>
-          </figure>
-          {%- endfor %}
-        </div>
-      </div>
-      {%- endif %}
-    </footer>
-  </article>
-</main>
+    </div>
+  </section>
+  {%- endif %}
+</article>
