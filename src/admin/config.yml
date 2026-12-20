@@ -304,3 +304,43 @@ collections:
           - { name: seoTitle, label: Title in Google and browser tabs, widget: string }
           - { name: seoDescription, label: Description in Google and when shared, widget: text }
           - { name: shareImage, label: Image shown when the page is shared, widget: image }
+
+  - name: apps
+    label: Apps page
+    editor: { preview: false }
+    files:
+      - name: apps
+        label: Koeble Effect Apps (koebleeffect.com/apps/ and the home page section)
+        file: src/_data/apps.json
+        fields:
+          - { name: title, label: Menu / browser tab title, widget: string }
+          - { name: heading, label: Page heading, widget: string }
+          - { name: intro, label: Intro under the heading, widget: text }
+          - { name: githubUrl, label: "Your GitHub profile link (leave empty to hide the button)", widget: string, required: false }
+          - { name: homeHeading, label: Home page section heading, widget: string }
+          - { name: homeIntro, label: Home page section intro, widget: string, required: false }
+          - { name: homeCount, label: How many featured apps to show on the home page, widget: number, value_type: int, min: 1, max: 6, default: 3 }
+          - name: apps
+            label: Apps
+            label_singular: App
+            widget: list
+            summary: "{{name}}"
+            hint: "Drag to reorder. The first apps marked Featured appear on the home page."
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: tagline, label: One-line tagline, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: image, label: "Screenshot (16:10 looks best; leave empty to show the icon)", widget: image, required: false }
+              - { name: icon, label: "Icon (used when there is no screenshot)", widget: select, required: false, options: [code, home, cloud, headphones, wrench, calendar, link] }
+              - { name: category, label: Category label, widget: string, required: false }
+              - { name: platforms, label: Runs on, widget: list, required: false, hint: "One per line, e.g. Windows, Mac, Linux, Android, Web" }
+              - { name: featured, label: Feature on the home page, widget: boolean, required: false, default: false }
+              - name: links
+                label: Buttons
+                widget: list
+                required: false
+                summary: "{{label}} → {{url}}"
+                fields:
+                  - { name: label, label: Text, widget: string }
+                  - { name: url, label: Link, widget: string }
+                  - { name: style, label: Style, widget: select, default: ghost, options: [{ label: "Bright (main button)", value: primary }, { label: Outline, value: ghost }] }

@@ -18,6 +18,11 @@
       "url": "/dj/"
     },
     {
+      "label": "Apps",
+      "url": "/apps/",
+      "newTab": false
+    },
+    {
       "label": "Music",
       "url": "/music/",
       "children": [
@@ -79,6 +84,11 @@
         "label": "Book the DJ",
         "url": "/dj/",
         "style": "primary"
+      },
+      {
+        "label": "See my apps",
+        "url": "/apps/",
+        "style": "ghost"
       },
       {
         "label": "Visit the Workshop",

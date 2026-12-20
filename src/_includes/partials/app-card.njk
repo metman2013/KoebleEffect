@@ -1,0 +1,29 @@
+{#- One app. Expects `app` (from src/_data/apps.json). -#}
+<article class="app-card">
+  <div class="app-card__media">
+    {%- if app.image %}
+    {%- set ad = app.image | dims %}
+    <img src="{{ app.image }}" alt="Screenshot of {{ app.name }}" loading="lazy"{% if ad %} width="{{ ad.width }}" height="{{ ad.height }}"{% endif %}>
+    {%- else %}
+    <span class="app-card__placeholder">{% set name = app.icon or "code" %}{% include "partials/icon.njk" %}</span>
+    {%- endif %}
+  </div>
+  <div class="app-card__body">
+    {%- if app.category %}<span class="chip">{{ app.category }}</span>{% endif %}
+    <h3 class="app-card__title">{{ app.name }}</h3>
+    {%- if app.tagline %}<p class="app-card__tagline">{{ app.tagline }}</p>{% endif %}
+    {%- if showDescription and app.description %}<p class="app-card__desc">{{ app.description }}</p>{% endif %}
+    {%- if app.platforms and app.platforms.length %}
+    <ul class="app-card__platforms" aria-label="Runs on">
+      {%- for pl in app.platforms %}<li>{{ pl }}</li>{% endfor %}
+    </ul>
+    {%- endif %}
+    {%- if app.links and app.links.length %}
+    <div class="app-card__links">
+      {%- for l in app.links %}
+      <a class="btn btn--sm btn--{{ l.style or 'ghost' }}" href="{{ l.url }}" rel="noopener">{% if "github.com" in l.url and l.label == "GitHub" %}{% set name = "github" %}{% else %}{% set name = "external" %}{% endif %}{% include "partials/icon.njk" %}{{ l.label }}</a>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </div>
+</article>

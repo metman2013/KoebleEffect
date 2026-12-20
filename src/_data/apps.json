@@ -1,0 +1,79 @@
+{
+  "title": "Apps",
+  "heading": "Koeble Effect Apps",
+  "intro": "Free, open-source apps I build under the Koeble Effect name: weather dashboards, to-do lists, ham radio tools and smart home add-ons. No ads, no accounts, no tracking.",
+  "githubUrl": "https://github.com/metman2013",
+  "homeHeading": "Apps by Koeble Effect",
+  "homeIntro": "Free, open-source apps for weather, productivity, ham radio and the smart home.",
+  "homeCount": 3,
+  "apps": [
+    {
+      "name": "Tornyx Weather Dashboard",
+      "tagline": "A beautiful, free dashboard for your weather station",
+      "description": "An ambient, wall-display-friendly dashboard for your personal weather station (Ambient Weather, Ecowitt, Davis, Tempest or anything on Weather Underground), with a live animated sky that matches the weather, free radar, and NWS alerts and forecasts.",
+      "image": "/media/apps/tornyx.jpg",
+      "category": "Weather",
+      "platforms": ["Windows", "Mac", "Linux", "Android", "Docker", "Web"],
+      "featured": true,
+      "links": [
+        { "label": "Website", "url": "https://tornyx.org", "style": "primary" },
+        { "label": "Download", "url": "https://github.com/metman2013/Tornyx/releases/latest", "style": "ghost" },
+        { "label": "GitHub", "url": "https://github.com/metman2013/Tornyx", "style": "ghost" }
+      ]
+    },
+    {
+      "name": "RustDo",
+      "tagline": "A fast, local-first to-do app",
+      "description": "Lists, My Day, reminders, sticky notes and themes, modeled on Microsoft To Do's workflow, with no account, cloud or telemetry. Written in Rust; your tasks stay on your device. In English, German, Spanish and French.",
+      "image": "/media/apps/rustdo.jpg",
+      "category": "Productivity",
+      "platforms": ["Windows", "Linux", "Android", "Web"],
+      "featured": true,
+      "links": [
+        { "label": "Microsoft Store", "url": "https://apps.microsoft.com/detail/9PK0DF0QBWWM", "style": "primary" },
+        { "label": "Web app", "url": "https://rustdo.app", "style": "ghost" },
+        { "label": "GitHub", "url": "https://github.com/metman2013/RustDo", "style": "ghost" }
+      ]
+    },
+    {
+      "name": "Ham Radio Banner",
+      "tagline": "An always-on-top banner for your shack",
+      "description": "Shows your callsign, UTC and local time, live weather, solar and band conditions, and ham radio news at a glance. Docks to the top of the screen, one banner per monitor, with an Android app for a phone or tablet display.",
+      "image": "/media/apps/hamradiobanner.jpg",
+      "category": "Ham radio",
+      "platforms": ["Windows", "Mac", "Linux", "Android"],
+      "featured": true,
+      "links": [
+        { "label": "Download", "url": "https://github.com/KD2YFY/HamRadioBanner/releases/latest", "style": "primary" },
+        { "label": "GitHub", "url": "https://github.com/KD2YFY/HamRadioBanner", "style": "ghost" }
+      ]
+    },
+    {
+      "name": "J.A.R.V.I.S. Dashboard",
+      "tagline": "A self-hosted home dashboard, one page per person",
+      "description": "A Heimdall replacement with a phone-style app grid, folders, widgets (weather, calendar, server stats, Docker), webhook notices and alerts, and themes including an Iron Man HUD. Installable on phones, tablets and computers.",
+      "image": "/media/apps/jarvis.jpg",
+      "category": "Self-hosted",
+      "platforms": ["Docker", "Web"],
+      "featured": false,
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/metman2013/JARVIS", "style": "primary" }
+      ]
+    },
+    {
+      "name": "Hubitat add-ons",
+      "tagline": "Drivers and apps for the Hubitat smart home hub",
+      "description": "A local, cloud-free driver for AiDot / Linkind Wi-Fi bulbs, a driver for Eufy Wi-Fi smart locks, and Welcome Home Porch Light, which turns the porch light on when someone arrives after dark.",
+      "image": "",
+      "icon": "home",
+      "category": "Smart home",
+      "platforms": ["Hubitat"],
+      "featured": false,
+      "links": [
+        { "label": "AiDot bulbs", "url": "https://github.com/metman2013/hubitat-aidot", "style": "ghost" },
+        { "label": "Eufy lock", "url": "https://github.com/metman2013/hubitat-eufy-lock", "style": "ghost" },
+        { "label": "Porch light", "url": "https://github.com/metman2013/hubitat-welcomehomeapp", "style": "ghost" }
+      ]
+    }
+  ]
+}

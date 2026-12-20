@@ -154,6 +154,8 @@ src/listing.njk         home, tag and author pages
 src/assets/             site.css and site.js (both sections; the Workshop uses the amber .theme-workshop colors)
 src/assets/fonts/       Cabin Sketch heading font (SIL Open Font License, see its LICENSE file)
 src/media/, src/workshop/media/     images (new uploads go to media/uploads/)
+src/apps/, src/_data/apps.json   the Apps (developer) page and the home page apps section, editable as "Apps page" in /admin/
+src/media/apps/         app screenshots
 src/dj/                 the DJ booking page (its words are in src/_data/dj.json, editable as "DJ page" in /admin/)
 src/admin/              the editor and its configuration
 .github/workflows/      build and deploy to GitHub Pages

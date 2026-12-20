@@ -51,6 +51,28 @@ layout: layouts/base.njk
   </div>
 </section>
 {%- endif %}
+
+{%- if section == "main" and apps.apps and apps.apps.length %}
+{%- set showDescription = false %}
+<section class="section section--apps">
+  <div class="wrap">
+    <header class="list-head list-head--split">
+      <div>
+        <p class="eyebrow">{% set name = "code" %}{% include "partials/icon.njk" %}Developer</p>
+        <h2 class="list-head__title">{{ apps.homeHeading }}</h2>
+        {%- if apps.homeIntro %}<p class="list-head__intro">{{ apps.homeIntro }}</p>{% endif %}
+      </div>
+      <a class="btn btn--ghost" href="/apps/">See all {{ apps.apps.length }} apps{% set name = "arrow-right" %}{% include "partials/icon.njk" %}</a>
+    </header>
+    <div class="app-grid">
+      {%- set shown = 0 %}
+      {%- for app in apps.apps %}{% if app.featured and shown < (apps.homeCount or 3) %}{% set shown = shown + 1 %}
+      {% include "partials/app-card.njk" %}
+      {%- endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
 {%- endif %}
 
 <section class="section">

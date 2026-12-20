@@ -1,0 +1,29 @@
+---
+section: main
+layout: layouts/base.njk
+permalink: /apps/
+eleventyComputed:
+  title: "{{ apps.title }}"
+  description: "{{ apps.intro }}"
+---
+{%- set showDescription = true %}
+<section class="hero hero--apps">
+  <div class="wrap hero__inner">
+    <p class="eyebrow">{% set name = "code" %}{% include "partials/icon.njk" %}Developer</p>
+    <h1 class="apps-title">{{ apps.heading }}</h1>
+    <p class="hero__intro">{{ apps.intro }}</p>
+    {%- if apps.githubUrl %}
+    <div class="hero__cta">
+      <a class="btn btn--ghost" href="{{ apps.githubUrl }}" rel="noopener">{% set name = "github" %}{% include "partials/icon.njk" %}All my code on GitHub</a>
+    </div>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap app-grid">
+    {%- for app in apps.apps %}
+    {% include "partials/app-card.njk" %}
+    {%- endfor %}
+  </div>
+</section>
