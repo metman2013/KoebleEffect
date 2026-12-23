@@ -7,7 +7,7 @@ tags:
 image: /media/posts/1/50321151_2209374719313775_9183673632663011328_o.jpg
 ---
 
-<p><img data-is-external-image="true" loading="lazy" src="/media/compressed/crops/450x253/1-450x253.jpg"/></p>
+<p><img alt="Colorful equalizer bars with the word Music reflected below" loading="lazy" src="/media/compressed/crops/450x253/1-450x253.jpg"/></p>
 
 <h2 class="align-center">Your spot for Music/TV/Movie Recommendations and DJ info!</h2>
 

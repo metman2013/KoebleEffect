@@ -13,7 +13,8 @@
       {%- if t %}<a class="chip" href="{{ sectionPrefix }}{{ t.slug }}/">{{ t.name }}</a>{% endif %}
       <time datetime="{{ p.date | localIso }}">{{ p.date | niceDate }}</time>
     </div>
-    <h3 class="card__title"><a href="{{ p.url }}">{{ p.data.title }}</a></h3>
+    {%- set ch = cardHeading or "h3" %}
+    <{{ ch }} class="card__title"><a href="{{ p.url }}">{{ p.data.title }}</a></{{ ch }}>
     {%- set ex = (p.data.description or p.content) | excerpt(big and 220 or 120) %}
     {%- if ex %}<p class="card__excerpt">{{ ex }}</p>{% endif %}
   </div>

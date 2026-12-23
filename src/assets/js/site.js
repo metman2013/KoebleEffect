@@ -17,6 +17,21 @@
     });
   });
 
+  // Escape closes open menus (and dismisses a menu shown on hover) — WCAG 1.4.13
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('.has-sub').forEach(function (item) {
+      var btn = item.querySelector('.sub-toggle');
+      if (item.classList.contains('is-open') && btn) { item.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); if (item.contains(document.activeElement)) btn.focus(); }
+      if (item.matches(':hover')) item.classList.add('is-dismissed');
+    });
+    if (header && header.classList.contains('nav-open')) { header.classList.remove('nav-open'); toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); }
+  });
+  document.querySelectorAll('.has-sub').forEach(function (item) {
+    item.addEventListener('mouseleave', function () { item.classList.remove('is-dismissed'); });
+    item.addEventListener('focusin', function () { item.classList.remove('is-dismissed'); });
+  });
+
   // Keep embedded videos and widgets in their own shape (e.g. square weather maps)
   document.querySelectorAll('.prose iframe[width][height]').forEach(function (f) {
     var w = parseFloat(f.getAttribute('width')), h = parseFloat(f.getAttribute('height'));

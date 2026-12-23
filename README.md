@@ -141,6 +141,17 @@ weatherwidget.io until a visitor presses the button, and videos play from
 youtube-nocookie.com. This also covers videos pasted into new posts in /admin/.
 The public notice is at `/privacy/` (`src/privacy/index.njk`).
 
+## Accessibility
+
+The site aims for WCAG 2.2 AA (the standard used for ADA compliance). The public
+statement is at `/accessibility/` (`src/accessibility/index.njk`). Things that
+keep new content accessible automatically:
+- headings inside posts are renumbered at build time so they start at h2 and
+  never skip a level (`fixHeadings` filter in `eleventy.config.js`);
+- gallery photos without a description get one ("Photo 3 from <post title>").
+  Writing a real description in the editor is still better.
+- Escape closes menus; layouts reflow down to 320px wide.
+
 ## Working on the site locally (optional)
 
 ```bash

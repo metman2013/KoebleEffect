@@ -105,6 +105,19 @@ export default function (eleventyConfig) {
     if (!out.endsWith(".html") || out.includes("/admin/")) return content;
     return privacyEmbeds(content);
   });
+  // Accessibility: post bodies sit under the page's <h1>, so their headings start at h2
+  // and never skip a level (old posts used headings as big text). Text and styling are kept.
+  eleventyConfig.addFilter("fixHeadings", (html) => {
+    let prev = 1;
+    const open = [];
+    return String(html || "").replace(/<(\/?)h([1-6])\b([^>]*)>/gi, (m, close, lvl, rest) => {
+      if (close) return `</h${open.pop() || lvl}>`;
+      const level = Math.max(2, Math.min(Number(lvl), prev + 1));
+      prev = level;
+      open.push(level);
+      return `<h${level}${rest}>`;
+    });
+  });
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
   // Cache-busting: "/assets/css/site.css" | v  ->  "/assets/css/site.css?v=<hash of the file>"
   eleventyConfig.addFilter("v", (url) => {

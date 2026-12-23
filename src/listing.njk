@@ -106,6 +106,7 @@ layout: layouts/base.njk
     <div class="grid">
       {%- for p in listing.posts %}
       {%- set big = isHome and loop.first %}
+      {%- set cardHeading = "h3" if isHome else "h2" %}
       {% include "partials/card.njk" %}
       {%- endfor %}
     </div>

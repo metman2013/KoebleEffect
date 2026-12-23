@@ -64,7 +64,7 @@ collections:
         required: false
         hint: Add new tags under Site settings.
       - { name: image, label: Featured image, widget: image, required: false }
-      - { name: image_alt, label: Featured image description (for screen readers), widget: string, required: false }
+      - { name: image_alt, label: Featured image description (for screen readers), widget: string, required: false, hint: "Describe what the picture shows in a short sentence, for people using screen readers." }
       - { name: image_caption, label: Featured image caption, widget: string, required: false }
       - name: body
         label: Post
@@ -84,7 +84,7 @@ collections:
         fields:
           - { name: image, label: Photo, widget: image }
           - { name: caption, label: Caption, widget: string, required: false }
-          - { name: alt, label: Description (for screen readers), widget: string, required: false }
+          - { name: alt, label: Description (for screen readers), widget: string, required: false, hint: "Describe what the picture shows in a short sentence, for people using screen readers." }
       - { name: description, label: Summary for search engines and social media, widget: text, required: false }
       - { name: featured, label: Featured (show in the sidebar), widget: boolean, required: false, default: false }
       - { name: hidden, label: Hide from home page and lists (page still reachable by link), widget: boolean, required: false, default: false }
@@ -120,7 +120,7 @@ collections:
         required: false
         hint: Add new tags under Site settings.
       - { name: image, label: Featured image, widget: image, required: false }
-      - { name: image_alt, label: Featured image description (for screen readers), widget: string, required: false }
+      - { name: image_alt, label: Featured image description (for screen readers), widget: string, required: false, hint: "Describe what the picture shows in a short sentence, for people using screen readers." }
       - { name: image_caption, label: Featured image caption, widget: string, required: false }
       - { name: body, label: Post, widget: markdown }
       - { name: video, label: YouTube video link, widget: string, required: false }
@@ -134,7 +134,7 @@ collections:
           - { name: image, label: Photo, widget: image }
           - { name: thumbnail, label: Small version (optional), widget: image, required: false }
           - { name: caption, label: Caption, widget: string, required: false }
-          - { name: alt, label: Description (for screen readers), widget: string, required: false }
+          - { name: alt, label: Description (for screen readers), widget: string, required: false, hint: "Describe what the picture shows in a short sentence, for people using screen readers." }
       - { name: description, label: Summary for search engines and social media, widget: text, required: false }
       - { name: hidden, label: Hide from home page and lists, widget: boolean, required: false, default: false }
       - { name: draft, label: Draft (not published), widget: boolean, required: false, default: false }

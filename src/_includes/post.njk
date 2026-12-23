@@ -33,7 +33,7 @@ layout: layouts/base.njk
   {%- endif %}
 
   <div class="prose wrap wrap--read">
-    {{ content | safe }}
+    {{ content | fixHeadings | safe }}
     {%- set vid = video | youtubeId %}
     {%- if vid %}
     <div class="post__iframe"><iframe loading="lazy" width="560" height="315" src="https://www.youtube-nocookie.com/embed/{{ vid }}" title="YouTube video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
@@ -41,7 +41,7 @@ layout: layouts/base.njk
     {%- if gallery and gallery.length %}
     <div class="gallery-wrapper"><div class="gallery" data-columns="3" data-is-empty="false">
       {%- for g in gallery %}{% set gd = g.image | dims %}{% set th = g.thumbnail or g.image %}
-      <figure class="gallery__item"><a href="{{ g.image }}" data-size="{{ gd.width if gd else 1200 }}x{{ gd.height if gd else 900 }}"><img src="{{ th }}" alt="{{ g.alt or '' }}" loading="lazy"{% if gd %} width="{{ gd.width }}" height="{{ gd.height }}"{% endif %}></a>{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>
+      <figure class="gallery__item"><a href="{{ g.image }}" data-size="{{ gd.width if gd else 1200 }}x{{ gd.height if gd else 900 }}"><img src="{{ th }}" alt="{{ g.alt or g.caption or ('Photo ' + loop.index + ' from ' + title) }}" loading="lazy"{% if gd %} width="{{ gd.width }}" height="{{ gd.height }}"{% endif %}></a>{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>
       {%- endfor %}
     </div></div>
     {%- endif %}

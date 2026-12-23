@@ -10,7 +10,8 @@
   </div>
   <div class="app-card__body">
     {%- if app.category %}<span class="chip">{{ app.category }}</span>{% endif %}
-    <h3 class="app-card__title">{{ app.name }}</h3>
+    {%- set ah = appHeading or "h3" %}
+    <{{ ah }} class="app-card__title">{{ app.name }}</{{ ah }}>
     {%- if app.tagline %}<p class="app-card__tagline">{{ app.tagline }}</p>{% endif %}
     {%- if showDescription and app.description %}<p class="app-card__desc">{{ app.description }}</p>{% endif %}
     {%- if app.platforms and app.platforms.length %}
