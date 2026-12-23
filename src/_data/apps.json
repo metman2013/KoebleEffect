@@ -1,10 +1,10 @@
 {
   "title": "Apps",
   "heading": "Koeble Effect Apps",
-  "intro": "Free, open-source apps I build under the Koeble Effect name: weather dashboards, to-do lists, ham radio tools and smart home add-ons. No ads, no accounts, no tracking.",
+  "intro": "Free, open-source apps I build under the Koeble Effect name: weather dashboards, to-do lists, a feed reader, ham radio tools and smart home add-ons. No ads, no accounts, no tracking.",
   "githubUrl": "https://github.com/metman2013",
   "homeHeading": "Apps by Koeble Effect",
-  "homeIntro": "Free, open-source apps for weather, productivity, ham radio and the smart home.",
+  "homeIntro": "Free, open-source apps for weather, productivity, reading, ham radio and the smart home.",
   "homeCount": 3,
   "apps": [
     {
@@ -13,12 +13,31 @@
       "description": "An ambient, wall-display-friendly dashboard for your personal weather station (Ambient Weather, Ecowitt, Davis, Tempest or anything on Weather Underground), with a live animated sky that matches the weather, free radar, and NWS alerts and forecasts.",
       "image": "/media/apps/tornyx.jpg",
       "category": "Weather",
-      "platforms": ["Windows", "Mac", "Linux", "Android", "Docker", "Web"],
+      "platforms": [
+        "Windows",
+        "Mac",
+        "Linux",
+        "Android",
+        "Docker",
+        "Web"
+      ],
       "featured": true,
       "links": [
-        { "label": "Website", "url": "https://tornyx.org", "style": "primary" },
-        { "label": "Download", "url": "https://github.com/metman2013/Tornyx/releases/latest", "style": "ghost" },
-        { "label": "GitHub", "url": "https://github.com/metman2013/Tornyx", "style": "ghost" }
+        {
+          "label": "Website",
+          "url": "https://tornyx.org",
+          "style": "primary"
+        },
+        {
+          "label": "Download",
+          "url": "https://github.com/metman2013/Tornyx/releases/latest",
+          "style": "ghost"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/metman2013/Tornyx",
+          "style": "ghost"
+        }
       ]
     },
     {
@@ -27,12 +46,57 @@
       "description": "Lists, My Day, reminders, sticky notes and themes, modeled on Microsoft To Do's workflow, with no account, cloud or telemetry. Written in Rust; your tasks stay on your device. In English, German, Spanish and French.",
       "image": "/media/apps/rustdo.jpg",
       "category": "Productivity",
-      "platforms": ["Windows", "Linux", "Android", "Web"],
+      "platforms": [
+        "Windows",
+        "Linux",
+        "Android",
+        "Web"
+      ],
       "featured": true,
       "links": [
-        { "label": "Microsoft Store", "url": "https://apps.microsoft.com/detail/9PK0DF0QBWWM", "style": "primary" },
-        { "label": "Web app", "url": "https://rustdo.app", "style": "ghost" },
-        { "label": "GitHub", "url": "https://github.com/metman2013/RustDo", "style": "ghost" }
+        {
+          "label": "Microsoft Store",
+          "url": "https://apps.microsoft.com/detail/9PK0DF0QBWWM",
+          "style": "primary"
+        },
+        {
+          "label": "Web app",
+          "url": "https://rustdo.app",
+          "style": "ghost"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/metman2013/RustDo",
+          "style": "ghost"
+        }
+      ]
+    },
+    {
+      "name": "RustRead",
+      "tagline": "A clean, simple feed reader in the spirit of Google Reader",
+      "description": "Follow websites, blogs and WEBTOON comics in one place: RSS, Atom and JSON Feed, folders, stars, search and Google Reader's keyboard shortcuts. Host it with Docker for the whole family, each person with their own feeds, or run it on your own computer. Written in Rust; everything lives in one SQLite file.",
+      "image": "/media/apps/rustread.jpg",
+      "category": "Reading",
+      "platforms": [
+        "Docker",
+        "Windows",
+        "Mac",
+        "Linux",
+        "Android",
+        "Web"
+      ],
+      "featured": false,
+      "links": [
+        {
+          "label": "Download",
+          "url": "https://github.com/metman2013/RustRead/releases/latest",
+          "style": "primary"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/metman2013/RustRead",
+          "style": "ghost"
+        }
       ]
     },
     {
@@ -41,11 +105,24 @@
       "description": "Shows your callsign, UTC and local time, live weather, solar and band conditions, and ham radio news at a glance. Docks to the top of the screen, one banner per monitor, with an Android app for a phone or tablet display.",
       "image": "/media/apps/hamradiobanner.jpg",
       "category": "Ham radio",
-      "platforms": ["Windows", "Mac", "Linux", "Android"],
+      "platforms": [
+        "Windows",
+        "Mac",
+        "Linux",
+        "Android"
+      ],
       "featured": true,
       "links": [
-        { "label": "Download", "url": "https://github.com/KD2YFY/HamRadioBanner/releases/latest", "style": "primary" },
-        { "label": "GitHub", "url": "https://github.com/KD2YFY/HamRadioBanner", "style": "ghost" }
+        {
+          "label": "Download",
+          "url": "https://github.com/KD2YFY/HamRadioBanner/releases/latest",
+          "style": "primary"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/KD2YFY/HamRadioBanner",
+          "style": "ghost"
+        }
       ]
     },
     {
@@ -54,10 +131,17 @@
       "description": "A Heimdall replacement with a phone-style app grid, folders, widgets (weather, calendar, server stats, Docker), webhook notices and alerts, and themes including an Iron Man HUD. Installable on phones, tablets and computers.",
       "image": "/media/apps/jarvis.jpg",
       "category": "Self-hosted",
-      "platforms": ["Docker", "Web"],
+      "platforms": [
+        "Docker",
+        "Web"
+      ],
       "featured": false,
       "links": [
-        { "label": "GitHub", "url": "https://github.com/metman2013/JARVIS", "style": "primary" }
+        {
+          "label": "GitHub",
+          "url": "https://github.com/metman2013/JARVIS",
+          "style": "primary"
+        }
       ]
     },
     {
@@ -67,12 +151,26 @@
       "image": "",
       "icon": "home",
       "category": "Smart home",
-      "platforms": ["Hubitat"],
+      "platforms": [
+        "Hubitat"
+      ],
       "featured": false,
       "links": [
-        { "label": "AiDot bulbs", "url": "https://github.com/metman2013/hubitat-aidot", "style": "ghost" },
-        { "label": "Eufy lock", "url": "https://github.com/metman2013/hubitat-eufy-lock", "style": "ghost" },
-        { "label": "Porch light", "url": "https://github.com/metman2013/hubitat-welcomehomeapp", "style": "ghost" }
+        {
+          "label": "AiDot bulbs",
+          "url": "https://github.com/metman2013/hubitat-aidot",
+          "style": "ghost"
+        },
+        {
+          "label": "Eufy lock",
+          "url": "https://github.com/metman2013/hubitat-eufy-lock",
+          "style": "ghost"
+        },
+        {
+          "label": "Porch light",
+          "url": "https://github.com/metman2013/hubitat-welcomehomeapp",
+          "style": "ghost"
+        }
       ]
     }
   ]

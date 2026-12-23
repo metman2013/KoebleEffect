@@ -26,8 +26,13 @@ eleventyExcludeFromCollections: true
     <id>{{ p.url | absUrl(S.url) }}</id>
     <published>{{ p.date | isoDate }}</published>
     <updated>{{ (p.data.updated or p.date) | isoDate }}</updated>
-    <summary>{{ p.content | excerpt }}</summary>
+    {%- set ex = p.content | excerpt %}
+    {%- if ex | trim %}
+    <summary>{{ ex }}</summary>
+    {%- endif %}
+    {%- if p.content | trim %}
     <content type="html">{{ p.content }}</content>
+    {%- endif %}
   </entry>
   {%- endfor %}
 </feed>
