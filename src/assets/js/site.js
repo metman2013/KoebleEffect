@@ -23,6 +23,35 @@
     if (w > 0 && h > 0) f.style.aspectRatio = w + ' / ' + h;
   });
 
+  // Click-to-load embeds (see lib/privacy-embeds.js): nothing third-party loads until the visitor asks.
+  document.querySelectorAll('.embed').forEach(function (box) {
+    var btn = box.querySelector('.embed__load');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      if (box.dataset.embedSrc) {
+        var f = document.createElement('iframe');
+        f.src = box.dataset.embedSrc;
+        f.title = box.dataset.embedTitle || 'Embedded content';
+        f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+        f.setAttribute('allowfullscreen', '');
+        f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        var w = parseFloat(box.dataset.embedW), h = parseFloat(box.dataset.embedH);
+        if (w > 0 && h > 0) f.style.aspectRatio = w + ' / ' + h;
+        box.replaceWith(f);
+        f.focus();
+      } else if (box.dataset.embedScript) {
+        var tpl = box.querySelector('template');
+        var holder = document.createElement('div');
+        if (tpl) holder.appendChild(tpl.content.cloneNode(true));
+        box.replaceWith(holder);
+        var s = document.createElement('script');
+        s.src = box.dataset.embedScript;
+        s.async = true;
+        document.body.appendChild(s);
+      }
+    });
+  });
+
   // "Copy link" share button
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {

@@ -131,6 +131,16 @@ Other options on each post:
 Menus, tags, icons, social links and the home page welcome (heading, intro,
 buttons and link cards) are under **Site settings**.
 
+## Privacy
+
+The site has no analytics, ads, tracking pixels, cookies or third-party scripts,
+so it needs no cookie banner. YouTube videos and the weather widgets in posts
+are turned into click-to-load placeholders when the site is built
+(`lib/privacy-embeds.js`): nothing loads from YouTube, Ambient Weather or
+weatherwidget.io until a visitor presses the button, and videos play from
+youtube-nocookie.com. This also covers videos pasted into new posts in /admin/.
+The public notice is at `/privacy/` (`src/privacy/index.njk`).
+
 ## Working on the site locally (optional)
 
 ```bash

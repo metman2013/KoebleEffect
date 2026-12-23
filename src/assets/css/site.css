@@ -301,3 +301,16 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; margin: 0 0 .5em; }
 .apps-title { font-size: clamp(2.4rem, 6vw, 3.8rem); margin: .1em 0 .3em; }
 .theme-main .app-card__title, .theme-main .apps-title { font-family: "Cabin Sketch", system-ui, sans-serif; font-weight: 700; letter-spacing: .01em; color: var(--sketch-blue); }
 .theme-main .apps-title { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Click-to-load embeds: nothing third-party loads until the visitor presses the button */
+.embed { position: relative; width: 100%; margin: 1.6em 0; aspect-ratio: 16 / 9; max-height: 80vh; min-height: 260px; display: grid; place-items: center; border-radius: 14px; border: 1px solid var(--line); background: radial-gradient(circle at 50% 35%, var(--tint), transparent 65%), #0d1020; overflow: hidden; }
+.post__iframe > .embed { margin: 0; }
+.embed__inner { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 24px; max-width: 30em; }
+.embed__icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; color: var(--on-accent); background: var(--grad); box-shadow: 0 0 30px var(--glow); }
+.embed__icon .icon { width: 30px; height: 30px; }
+.embed--video .embed__icon .icon { margin-left: 4px; }
+.embed__title { margin: 4px 0 0; font-weight: 700; font-size: 1.1rem; color: var(--text); }
+.prose .embed__note { margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+.embed__alt { font-size: .85rem; color: var(--muted); }
+.embed__alt:hover { color: var(--accent); }
+.embed--widget { aspect-ratio: auto; min-height: 220px; }

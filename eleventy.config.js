@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import crypto from "node:crypto";
+import { privacyEmbeds } from "./lib/privacy-embeds.js";
 import path from "node:path";
 import { imageSize } from "image-size";
 import markdownIt from "markdown-it";
@@ -98,6 +99,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("absUrl", (url, base) => new URL(url, base).href);
   eleventyConfig.addFilter("tagInfo", (slug, settings) =>
     (settings.tags || []).find((t) => t.slug === slug) || { slug, name: slug });
+  // Privacy: third-party embeds (YouTube, Ambient Weather, weatherwidget.io) only load after a click.
+  eleventyConfig.addTransform("privacy-embeds", function (content) {
+    const out = this.page.outputPath || "";
+    if (!out.endsWith(".html") || out.includes("/admin/")) return content;
+    return privacyEmbeds(content);
+  });
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
   // Cache-busting: "/assets/css/site.css" | v  ->  "/assets/css/site.css?v=<hash of the file>"
   eleventyConfig.addFilter("v", (url) => {

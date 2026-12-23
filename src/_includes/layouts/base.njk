@@ -98,7 +98,7 @@
   </div>
   <div class="wrap site-footer__bottom">
     <p>{{ S.footerText }}</p>
-    <p>Last updated <time datetime="{{ allPosts | lastModified | localIso }}">{{ allPosts | lastModified | niceDate }}</time> · <a href="{{ sectionPrefix }}feed.xml">RSS</a></p>
+    <p>Last updated <time datetime="{{ allPosts | lastModified | localIso }}">{{ allPosts | lastModified | niceDate }}</time> · <a href="{{ sectionPrefix }}feed.xml">RSS</a> · <a href="/privacy/">Privacy</a></p>
   </div>
 </footer>
 {%- if hasGallery %}
