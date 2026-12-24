@@ -1,7 +1,7 @@
 {
   "title": "Apps",
   "heading": "Koeble Effect Apps",
-  "intro": "Free, open-source apps I build under the Koeble Effect name: weather dashboards, to-do lists, a feed reader, ham radio tools and smart home add-ons. No ads, no accounts, no tracking.",
+  "intro": "Free, open-source apps I build under the Koeble Effect name: weather dashboards, to-do lists, a feed reader, ham radio tools and maps, and smart home add-ons. No ads, no accounts, no tracking.",
   "githubUrl": "https://github.com/metman2013",
   "homeHeading": "Apps by Koeble Effect",
   "homeIntro": "Free, open-source apps for weather, productivity, reading, ham radio and the smart home.",
@@ -122,6 +122,28 @@
           "label": "GitHub",
           "url": "https://github.com/KD2YFY/HamRadioBanner",
           "style": "ghost"
+        }
+      ]
+    },
+    {
+      "name": "Radial",
+      "tagline": "Real-time APRS mapping",
+      "description": "A fast, clean, self-hosted live map of amateur radio APRS stations. It connects straight to APRS-IS and decodes the packets itself: live positions, trails, weather and objects, search, tracking a station or a person, and an RF-only filter. Receive-only, with no API keys or accounts. Try it without a callsign in demo mode.",
+      "image": "/media/apps/radial.jpg",
+      "category": "Ham radio",
+      "platforms": [
+        "Docker",
+        "Windows",
+        "Mac",
+        "Linux",
+        "Web"
+      ],
+      "featured": false,
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/KD2YFY/radial",
+          "style": "primary"
         }
       ]
     },
