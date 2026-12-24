@@ -113,8 +113,8 @@
       "linkText": "See the projects"
     },
     {
-      "title": "Whitehall weather",
-      "text": "Live conditions and the forecast from the Koeble Effect weather station.",
+      "title": "Local weather",
+      "text": "Live conditions and forecasts for Whitehall and Warrensburg, NY.",
       "url": "/weather.html",
       "icon": "cloud",
       "linkText": "Check the weather"
